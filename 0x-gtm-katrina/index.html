@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title><span class="zx">0x</span> Institutional GTM — Katrina Arman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#08090c;--bg2:#0f1117;--bg3:#161820;--bg4:#1e2029;
+  --border:#ffffff0f;--border2:#ffffff1a;--border3:#ffffff2e;
+  --text:#f0f2f8;--text2:#9098b0;--text3:#5a6280;
+  --cyan:#00e5c8;--cyan2:#00e5c820;--cyan3:#00e5c840;
+  --amber:#f5a623;--amber2:#f5a62318;--amber3:#f5a62330;
+  --red:#ff4560;--red2:#ff456015;--red3:#ff456030;
+  --green:#32e88a;--green2:#32e88a15;--green3:#32e88a28;
+  --blue:#4a9eff;--blue2:#4a9eff15;--blue3:#4a9eff28;
+  --font-display:'Syne',sans-serif;
+  --font-mono:'DM Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);min-height:100vh;overflow:hidden}
+.app{display:flex;height:100vh;overflow:hidden}
+
+.sidebar{width:220px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sidebar-header{padding:20px 18px 14px;border-bottom:1px solid var(--border)}
+.sidebar-brand{font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.sidebar-sub{font-size:10px;color:var(--text3);font-family:var(--font-mono);line-height:1.5}
+.nav-section{font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;padding:16px 18px 6px}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 18px;font-family:var(--font-display);font-size:12px;font-weight:500;color:var(--text2);background:transparent;border:none;cursor:pointer;width:100%;text-align:left;border-left:2px solid transparent;transition:all .15s}
+.nav-btn:hover{color:var(--text);background:var(--bg3)}
+.nav-btn.active{color:var(--cyan);background:var(--cyan2);border-left-color:var(--cyan)}
+.nav-num{font-family:var(--font-mono);font-size:10px;color:var(--text3);min-width:18px}
+.nav-btn.active .nav-num{color:var(--cyan)}
+.sidebar-footer{margin-top:auto;padding:14px 18px;border-top:1px solid var(--border)}
+.sidebar-name{font-family:var(--font-mono);font-size:10px;color:var(--text3);line-height:1.6}
+.sidebar-name span{color:var(--text2)}
+
+.main{flex:1;overflow-y:auto;background:var(--bg);position:relative}
+.main::-webkit-scrollbar{width:4px}
+.main::-webkit-scrollbar-track{background:var(--bg2)}
+.main::-webkit-scrollbar-thumb{background:var(--border3)}
+.page{padding:36px 40px 80px;max-width:900px;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--cyan)}
+h1{font-size:36px;font-weight:800;color:var(--text);line-height:1.1;margin-bottom:10px;letter-spacing:-.02em}
+h1 span{color:var(--cyan)}
+h2{font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:-.01em}
+h3{font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+p{font-size:13.5px;line-height:1.75;color:var(--text2);margin-bottom:12px}
+p.lead{font-size:15px;line-height:1.7;color:var(--text);max-width:580px;margin-bottom:24px}
+strong{color:var(--text);font-weight:600}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.card-cyan{background:var(--cyan2);border:1px solid var(--cyan3);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.card-amber{background:var(--amber2);border:1px solid var(--amber3);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.card-green{background:var(--green2);border:1px solid var(--green3);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.card-red{background:var(--red2);border:1px solid var(--red3);border-radius:8px;padding:18px 20px;margin-bottom:12px}
+.card-feature{background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--cyan);border-radius:0 0 8px 8px;padding:18px 20px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+
+.stat{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px;text-align:center}
+.stat-n{display:block;font-size:26px;font-weight:800;color:var(--cyan);letter-spacing:-.02em;margin-bottom:4px}
+.stat-l{font-size:11px;font-weight:600;color:var(--text);margin-bottom:3px}
+.stat-s{font-family:var(--font-mono);font-size:10px;color:var(--text3)}
+
+.badge{display:inline-block;font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-right:4px;margin-bottom:3px}
+.badge-cyan{background:var(--cyan2);color:var(--cyan);border:1px solid var(--cyan3)}
+.badge-amber{background:var(--amber2);color:var(--amber);border:1px solid var(--amber3)}
+.badge-green{background:var(--green2);color:var(--green);border:1px solid var(--green3)}
+.badge-red{background:var(--red2);color:var(--red);border:1px solid var(--red3)}
+.badge-dim{background:var(--bg4);color:var(--text3);border:1px solid var(--border2)}
+
+.div{height:1px;background:var(--border);margin:28px 0}
+.dots{display:flex;gap:4px;align-items:center}
+.dot-on{width:9px;height:9px;border-radius:50%}
+.dot-off{width:9px;height:9px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2)}
+
+.seg-list{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
+.seg-btn{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:6px;border:1px solid var(--border);cursor:pointer;background:transparent;text-align:left;width:100%;transition:all .12s}
+.seg-btn:hover{border-color:var(--border2);background:var(--bg2)}
+.seg-btn.active{background:var(--cyan2);border-color:var(--cyan3)}
+.seg-btn .seg-name{font-size:12px;font-weight:500;color:var(--text2)}
+.seg-btn.active .seg-name{color:var(--cyan)}
+.seg-btn .seg-score{font-family:var(--font-mono);font-size:11px;color:var(--text3)}
+.seg-btn.active .seg-score{color:var(--cyan)}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding:8px 10px;text-align:left;border-bottom:1px solid var(--border2)}
+th.center{text-align:center}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text2);font-size:12px}
+td.center{text-align:center}
+tr:hover td{background:var(--bg3)}
+
+.code{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:18px 20px;font-family:var(--font-mono);font-size:12px;line-height:1.8;color:var(--text2)}
+.code .meta{color:var(--text3);font-size:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.code .hi{color:var(--cyan)}
+.code .dim{color:var(--text3)}
+
+.step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--cyan);flex-shrink:0;margin-top:1px}
+.step-body h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.step-body p{font-size:12px;color:var(--text3);margin:0}
+
+.quote{border-left:2px solid var(--cyan);padding:12px 16px;margin:20px 0;background:var(--cyan2);border-radius:0 6px 6px 0}
+.quote p{font-size:13.5px;font-style:italic;margin:0 0 8px}
+.quote .attr{font-family:var(--font-mono);font-size:10px;color:var(--cyan)}
+
+.check{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.check-icon{color:var(--green);font-size:12px;margin-top:2px;flex-shrink:0}
+.check p{font-size:12.5px;color:var(--text2);margin:0}
+
+.horizon{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.horizon-line{flex:1;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.horizon-text{font-family:var(--font-mono);font-size:9px;color:var(--text3);white-space:nowrap;letter-spacing:.1em;text-transform:uppercase}
+
+.comp-row{display:grid;grid-template-columns:140px 1fr 1fr 1fr;gap:0;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.comp-cell{padding:14px 16px;font-size:12px;color:var(--text2);border-right:1px solid var(--border)}
+.comp-cell:last-child{border-right:none}
+.comp-cell h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.comp-label{font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+
+.insight{background:linear-gradient(135deg,var(--amber2),transparent);border:1px solid var(--amber3);border-radius:8px;padding:16px 20px;margin-bottom:16px}
+.insight h3{color:var(--amber)}
+.insight p{color:var(--text2);margin:0.zx{color:var(--cyan);font-weight:600;display:inline}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand"><span class="zx">0x</span> Protocol</div>
+    <div class="sidebar-sub">Institutional GTM<br/>Interview Task</div>
+  </div>
+  <div class="nav-section">Contents</div>
+  <button class="nav-btn active" onclick="show('cover')"><span class="nav-num">00</span>Cover</button>
+  <button class="nav-btn" onclick="show('seg')"><span class="nav-num">01</span>Segment landscape</button>
+  <button class="nav-btn" onclick="show('pri')"><span class="nav-num">02</span>Prioritisation</button>
+  <button class="nav-btn" onclick="show('comp')"><span class="nav-num">03</span>Competitors</button>
+  <button class="nav-btn" onclick="show('pos')"><span class="nav-num">04</span>Positioning &amp; matrix</button>
+  <button class="nav-btn" onclick="show('eng')"><span class="nav-num">05</span>Account engagement</button>
+  <button class="nav-btn" onclick="show('bon')"><span class="nav-num">★</span>Bonus — gone quiet</button>
+  <div class="sidebar-footer">
+    <div class="sidebar-name"><span>Katrina Arman</span><br/>Wharton · ex-MUFG · ex-1inch<br/>ETHDenver Lead 2023–2026</div>
+  </div>
+</div>
+
+<div class="main" id="main">
+
+<div id="page-cover" class="page">
+  <div class="eyebrow">Interview task · Institutional Sales Lead</div>
+  <h1>Building the<br/><span>Institutional GTM</span><br/>Foundation</h1>
+  <div style="height:3px;width:60px;background:var(--cyan);border-radius:2px;margin:18px 0 22px"></div>
+  <p class="lead">A practitioner&#x27;s view — built from three years running $8M+ in sponsorship pipelines at ETHDenver, two years on MUFG&#x27;s institutional derivatives desk, and five years closing BD partnerships at the center of DeFi — including as a BD Manager at 1inch, <span class="zx">0x</span>&#x27;s closest competitor in the aggregator market.</p>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:24px;display:flex;gap:16px;flex-wrap:wrap">
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">
+      <span style="color:var(--text2);font-weight:600">Wharton MBA</span> · institutional finance foundation
+    </div>
+    <div style="color:var(--border2)">|</div>
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">
+      <span style="color:var(--text2);font-weight:600">MUFG Derivatives Desk</span> · selling interest rate derivatives to US corporates like Pfizer, Coca-Cola, Walmart
+    </div>
+    <div style="color:var(--border2)">|</div>
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">
+      <span style="color:var(--cyan);font-weight:600">1inch Network — BD Manager</span> · <span class="zx">0x</span>&#x27;s closest competitor
+    </div>
+    <div style="color:var(--border2)">|</div>
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">
+      <span style="color:var(--text2);font-weight:600">ETHDenver</span> · Lead Service Steward 2023–2026 · $8M+ pipelines
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px">
+    <span class="badge badge-cyan">01 Segment landscape</span>
+    <span class="badge badge-cyan">02 Prioritisation</span>
+    <span class="badge badge-cyan">03 Competitors</span>
+    <span class="badge badge-cyan">04 Competitive positioning</span>
+    <span class="badge badge-cyan">05 Account engagement</span>
+    <span class="badge badge-amber">★ Bonus</span>
+  </div>
+  <div class="div"></div>
+  <div class="card-cyan" style="margin-bottom:24px">
+    <h3>Central thesis</h3>
+    <p style="margin:0;font-size:14px;color:var(--text)">As financial infrastructure moves onchain, <span class="zx">0x</span>&#x27;s institutional opportunity is not competing at the application layer — it is being the <strong>invisible execution, liquidity aggregation, and cross-chain routing layer</strong> that every institutional product is built on. Institutions do not need to understand DeFi. They need to ship products. <span class="zx">0x</span> makes that possible with a single API integration.</p>
+  </div>
+  <div class="g4">
+    <div class="stat"><span class="stat-n">$310B</span><div class="stat-l">Stablecoin supply</div><div class="stat-s">$10.9T adj. 2025 vol</div></div>
+    <div class="stat"><span class="stat-n">$65B</span><div class="stat-l">RWAs onchain</div><div class="stat-s">&#x2192; $4T by 2028</div></div>
+    <div class="stat"><span class="stat-n">50+</span><div class="stat-l">EU banks building</div><div class="stat-s">stablecoin products</div></div>
+    <div class="stat"><span class="stat-n">$114T</span><div class="stat-l">DTCC eligible</div><div class="stat-s">tokenisable Oct 2026</div></div>
+  </div>
+  <div class="quote">
+    <p>&#x201c;Web3 GTM is not fundamentally different from Web2. The institutions <span class="zx">0x</span> needs to sell to are the same buyers I spent two years with at MUFG — procurement cycles, multi-stakeholder sign-offs, executive relationships. What is different is that I also know the DeFi ecosystem from the inside — including exactly how <span class="zx">0x</span>&#x27;s closest competitor sells, who they sell to, and where they fall short. That combination is rare.&#x201d;</p>
+    <div class="attr">— Katrina Arman · Wharton · ex-MUFG Institutional Derivatives · ex-1inch Network BD Manager · ETHDenver Lead Service Steward 2023–2026</div>
+  </div>
+</div>
+
+<div id="page-seg" class="page" style="display:none">
+  <div class="eyebrow">Step 01</div>
+  <h1>Segment <span>landscape</span></h1>
+  <div style="height:3px;width:60px;background:var(--cyan);border-radius:2px;margin:18px 0 22px"></div>
+  <p>Eight institutional segments where <span class="zx">0x</span>'s swap, gasless, and cross-chain APIs create genuine infrastructure value. Select a segment to see: who they are, why <span class="zx">0x</span> is relevant to them, and what they are building.</p>
+  <div id="seg-list" class="seg-list"></div>
+  <div id="seg-detail"></div>
+</div>
+
+<div id="page-pri" class="page" style="display:none">
+  <div class="eyebrow">Step 02</div>
+  <h1>Prioritisation</h1>
+  <div style="height:3px;width:60px;background:var(--cyan);border-radius:2px;margin:18px 0 22px"></div>
+
+  <p style="font-size:14px;line-height:1.75;color:var(--text);max-width:700px;margin-bottom:24px">Prioritisation is a sequencing decision, not a scoring exercise. The question is not which segment looks most attractive in isolation. It is: <strong>which segment, won first, makes the next one easier to win?</strong> That requires three distinct lenses — and applying all three together is what produces a durable GTM sequence rather than a list of targets ranked by gut feel.</p>
+
+  <!-- CRITERIA -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:32px">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--cyan);border-radius:0 0 8px 8px;padding:18px 20px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px">Criterion 1</div>
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px">Revenue velocity</div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin-bottom:10px">How quickly does a won deal generate real, recurring API revenue? This has two components: <strong>time to close</strong> (weeks vs. months vs. years) and <strong>revenue durability</strong> (does it compound or require re-signing?).</p>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin:0">A Payments corridor deal closes in weeks and generates thousands of swaps per day indefinitely — revenue that grows with the client's volume. A TradFi bank deal takes 18 months to close and may generate modest API calls. Both may have the same headline ACV but their <em>velocity</em> is completely different. Prioritise the motion that generates compounding revenue fastest.</p>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--amber);border-radius:0 0 8px 8px;padding:18px 20px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px">Criterion 2</div>
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px">GTM motion fit</div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin-bottom:10px">Every segment requires a different sales motion, and running the wrong motion against a segment wastes money and time. There are three distinct motions relevant here:</p>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="background:var(--bg3);border-radius:4px;padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);margin-bottom:3px">PLG → Sales-Assist</div>
+          <p style="font-size:11.5px;color:var(--text2);margin:0">Developers self-serve the API. Usage signals intent. Sales engages only when a trigger is met — scale, complexity, or named account. Low CAC, high efficiency. Best fit: Payments, Institutional DeFi, Fintechs.</p>
+        </div>
+        <div style="background:var(--bg3);border-radius:4px;padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);margin-bottom:3px">Sales-Led (outbound)</div>
+          <p style="font-size:11.5px;color:var(--text2);margin:0">Named-account motion. ICP is knowable and small. Deals justify human effort. 3-12 month cycles. Best fit: Custodians, RWA platforms, Trading platforms.</p>
+        </div>
+        <div style="background:var(--bg3);border-radius:4px;padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:3px">Relationship-Led (long game)</div>
+          <p style="font-size:11.5px;color:var(--text2);margin:0">12-24 month cycles. Procurement, legal, compliance gates. Revenue comes later. Best fit: TradFi banks. Run in parallel — never as the primary motion.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--green);border-radius:0 0 8px 8px;padding:18px 20px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px">Criterion 3</div>
+      <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px">Strategic leverage</div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin-bottom:10px">Some wins are worth more than their direct revenue because of what they unlock next. There are two types of strategic leverage:</p>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="background:var(--bg3);border-radius:4px;padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);margin-bottom:3px">Reference credibility</div>
+          <p style="font-size:11.5px;color:var(--text2);margin:0">A major Institutional DeFi protocol (Aave, Morpho) on the <span class="zx">0x</span> client list changes every subsequent institutional conversation. It proves the product operates at the highest level of DeFi sophistication. One logo, many doors opened.</p>
+        </div>
+        <div style="background:var(--bg3);border-radius:4px;padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);margin-bottom:3px">Distribution multiplier</div>
+          <p style="font-size:11.5px;color:var(--text2);margin:0">A Custodian deal (Fireblocks, BitGo) doesn't just win one account — it puts <span class="zx">0x</span> in front of every institution on their platform. One integration, hundreds of potential end-clients. The win is the access, not just the ACV.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DIVIDER -->
+  <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+    Applying all three criteria — ranked
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+  </div>
+
+  <!-- RANKED LIST -->
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px">
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--green3);border-radius:8px;overflow:hidden;background:var(--green2)">
+      <div style="background:var(--green);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:#000">1</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--green3)">
+        <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:3px">Payments &amp; Stablecoins</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">PLG-to-Sales-Assist</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Velocity ✓✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Motion ✓✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Leverage ✓✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2)">Highest on all three criteria. Stablecoin transaction volume hit $10.9T in 2025 — every multi-currency payment corridor generates continuous, compounding swap volume. The sales motion is PLG-to-Sales-Assist: developers integrate the API, volume triggers the commercial conversation. Target accounts (Bridge, Rain, Reap, Circle) are active builders right now, with M&amp;A validation (Stripe/$1.1B, Mastercard/BVNK, Kraken/$600M) confirming institutional urgency. Warm contacts across four of the five targets accelerate time-to-close further. <strong>Start here.</strong></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--green3);border-radius:8px;overflow:hidden;background:var(--green2)">
+      <div style="background:var(--green);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:#000">2</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--green3)">
+        <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:3px">Institutional DeFi</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">PLG-to-Sales-Assist</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Velocity ✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Motion ✓✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Leverage ✓✓✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2)">Highest strategic leverage of any segment. Every collateral swap, liquidation, and vault rebalance at protocols like Aave and Morpho is a swap event — high-frequency, recurring API volume. More importantly: an Aave or Morpho logo on the <span class="zx">0x</span> client list validates the product for every other institutional buyer. TradFi firms doing due diligence will ask who else uses <span class="zx">0x</span>. The answer &quot;Aave, Morpho, Euler&quot; closes that question immediately. <strong>Run simultaneously with Payments.</strong></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--green3);border-radius:8px;overflow:hidden;background:var(--green2)">
+      <div style="background:var(--green);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:#000">3</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--green3)">
+        <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:3px">Fintechs &amp; Neobanks</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">PLG-to-Sales-Assist</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Velocity ✓✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Motion ✓✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 5px;border-radius:2px">Leverage ✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2)">High velocity, right motion, lower strategic leverage than #1 and #2. Robinhood is an existing <span class="zx">0x</span> account — this is an expansion conversation, not a new logo. Revolut, Nubank, Brex are Payments-adjacent: they need the same stablecoin FX routing and gasless execution infrastructure. The playbook developed for Payments applies here with minimal customisation, which means lower incremental cost-to-close. Ranked #3 because the individual accounts generate lower API volume per deal than Payments corridors, but the pipeline density is high.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--amber3);border-radius:8px;overflow:hidden;background:var(--amber2)">
+      <div style="background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:#000">4</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--amber3)">
+        <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:3px">Custodians</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">Sales-Led</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Velocity ✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Motion ✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Leverage ✓✓✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2)">Lower velocity (6-12 month Sales-Led cycles) but the highest distribution leverage of any segment. A single Fireblocks integration puts <span class="zx">0x</span> in front of 2,400+ institutional clients — hedge funds, asset managers, banks. The deal is not just an account win, it is a platform integration that multiplies. Start discovery conversations now so they are in late-stage qualification when the Payments motion has generated enough reference customers to accelerate the conversation.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--amber3);border-radius:8px;overflow:hidden;background:var(--amber2)">
+      <div style="background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:#000">5</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--amber3)">
+        <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:3px">Tokenisation &amp; RWA</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">Sales-Led</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Velocity ✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Motion ✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Leverage ✓✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2)">Strong on all three criteria but lower than #1-3 because API call frequency is lower — secondary market trades on tokenised funds happen far less often than stablecoin FX swaps. Ranked #5 because the market is growing fast ($65B onchain, $4T forecast by 2028) but the execution infrastructure pitch requires a more consultative sales motion. Positioned ahead of Trading Platforms because the volume trajectory is clearer and the specific <span class="zx">0x</span> value prop (secondary market liquidity) is more differentiated.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--amber3);border-radius:8px;overflow:hidden;background:var(--amber2)">
+      <div style="background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:#000">6</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--amber3)">
+        <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:3px">Trading &amp; Execution Platforms</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">Sales-Led · displacement play</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Velocity ✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Motion ✓✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--amber2);color:var(--amber);border:1px solid var(--amber3);padding:1px 5px;border-radius:2px">Leverage ✓✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2)">Real opportunity but thinner than it appears. Important distinction: market makers (Wintermute, GSR, Flowdesk) are <span class="zx">0x</span>'s RFQ liquidity suppliers — they are not sales targets, they are partners. The actual targets are execution platforms that route client demand: Talos and FalconX. Both have incumbent routing already in place (Uniswap in Talos), so this is a displacement pitch, not greenfield. Worth pursuing in parallel but not a primary revenue engine in the near term.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--border2);border-radius:8px;overflow:hidden">
+      <div style="background:var(--bg4);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text3)">7</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--border);background:var(--bg3)">
+        <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:3px">TradFi / Banks</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">Relationship-Led · 12-24 months</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--bg4);color:var(--text3);border:1px solid var(--border2);padding:1px 5px;border-radius:2px">Velocity ✗</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--bg4);color:var(--text3);border:1px solid var(--border2);padding:1px 5px;border-radius:2px">Motion ✓</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--bg4);color:var(--text3);border:1px solid var(--border2);padding:1px 5px;border-radius:2px">Leverage ✓✓✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2);background:var(--bg2)">Ranked last on velocity — JPMorgan, BlackRock, Goldman procurement cycles run 12-24 months with legal, compliance, and vendor approval gates that cannot be compressed. But ranked highest on potential long-term leverage: these are the institutions managing trillions, and as their tokenised products scale the execution infrastructure need becomes significant. The DTCC launch (July-October 2026) is the timing catalyst. <strong>The strategy is not to lead with TradFi — it is to build the Payments and Institutional DeFi track record that makes TradFi conversations possible.</strong></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:28px 210px 1fr;gap:0;border:1px solid var(--border2);border-radius:8px;overflow:hidden">
+      <div style="background:var(--bg4);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text3)">8</div>
+      <div style="padding:12px 14px;border-right:1px solid var(--border);background:var(--bg3)">
+        <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:3px">Agentic Finance</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:4px">Agentic-Led Growth · emerging</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--bg4);color:var(--text3);border:1px solid var(--border2);padding:1px 5px;border-radius:2px">Velocity ✗</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--bg4);color:var(--text3);border:1px solid var(--border2);padding:1px 5px;border-radius:2px">Motion —</span>
+          <span style="font-family:var(--font-mono);font-size:8px;background:var(--bg4);color:var(--text3);border:1px solid var(--border2);padding:1px 5px;border-radius:2px">Leverage ✓✓</span>
+        </div>
+      </div>
+      <div style="padding:12px 14px;font-size:12.5px;color:var(--text2);background:var(--bg2)">Ranked last not because the opportunity is small but because the sales motion does not exist yet. There is no standard procurement process for agentic finance infrastructure. The right move is developer ecosystem investment — get <span class="zx">0x</span> integrated into Eliza (the dominant open-source agent framework) and Coinbase AgentKit so that <span class="zx">0x</span> becomes the default execution layer agents reach for as the category matures. Low cost, potentially large distribution. Run as a parallel developer relations motion, not a sales motion.</div>
+    </div>
+
+  </div>
+
+  <!-- SEQUENCING LOGIC -->
+  <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:20px 24px">
+    <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">The sequencing logic in plain terms</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px">Now (0-6 months)</div>
+        <p style="font-size:12px;line-height:1.65;color:var(--text2);margin:0">Close Payments and Institutional DeFi accounts. These generate real revenue fast and build the reference client base that every other segment requires. Robinhood expansion and Fintechs run in parallel — same motion, minimal extra cost.</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px">Building (3-12 months)</div>
+        <p style="font-size:12px;line-height:1.65;color:var(--text2);margin:0">Run discovery on Custodians and RWA platforms in parallel. These have longer cycles but the Payments and DeFi wins create the proof points that accelerate them. Talos and FalconX are worth qualifying — treat as opportunistic alongside the primary motion.</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">Long game (6-24 months)</div>
+        <p style="font-size:12px;line-height:1.65;color:var(--text2);margin:0">TradFi relationships start now, revenue comes later. DTCC's October 2026 launch is the forcing function — be known before then. Agentic Finance runs as a developer relations motion in the background. No dedicated sales resources until the motion is proven.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="page-comp" class="page" style="display:none">
+  <div class="eyebrow">Step 03</div>
+  <h1>Competitive <span>landscape</span></h1>
+  <div style="height:3px;width:60px;background:var(--cyan);border-radius:2px;margin:18px 0 22px"></div>
+
+  <p style="font-size:14px;line-height:1.75;color:var(--text);max-width:700px;margin-bottom:8px">The competitor landscape shifts depending on which segment you are selling into. The same deal can involve completely different competitive threats depending on the buyer &#x2014; so rather than a flat list, the right framing is: <strong>who shows up in each segment, what their gap is, and how <span class="zx">0x</span> counters.</strong></p>
+  <div style="background:var(--amber2);border:1px solid var(--amber3);border-radius:8px;padding:14px 18px;margin-bottom:20px">
+    <div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Honest framing</div>
+    <p style="font-size:13px;line-height:1.7;color:var(--text2);margin:0">The real competition is not just other aggregators &#x2014; it is the build-vs-buy decision at enterprise scale. UniswapX is the higher-threat competitor than 1inch for institutional accounts given Uniswap&#x27;s growing institutional intent and Unichain narrative. And I know the 1inch product well from my time there &#x2014; I will not trash them, but I can articulate exactly why <span class="zx">0x</span> is architecturally different.</p>
+  </div>
+
+  <!-- COMPETITOR CARDS -->
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+
+    <!-- UniswapX -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:220px 1fr 1fr;border-bottom:1px solid var(--border)">
+        <div style="padding:14px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">UniswapX / v4</div>
+            <span style="font-family:var(--font-mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--red2);color:var(--red);text-transform:uppercase;letter-spacing:.08em">High threat</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:10px">Where they show up: Payments, Fintechs, Inst. DeFi</div>
+        </div>
+        <div style="padding:14px 16px;border-right:1px solid var(--border)">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their strength</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Dominant ETH liquidity, strong brand, growing institutional intent, Unichain narrative.</p>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their gap</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Ethereum-centric; Unichain creates chain lock-in for multi-chain buyers. Competing consumer product fights for the same users as integrators.</p>
+        </div>
+      </div>
+      <div style="padding:12px 16px;background:var(--bg3)">
+        <span style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-right:8px">The <span class="zx">0x</span> counter</span>
+        <span style="font-size:12.5px;color:var(--text2)">Multi-chain in one API, no chain lock-in, enterprise SLAs, MEV protection via OFA. Matcha is a reference product, not a competing enterprise product. <span class="zx">0x</span> does not compete with its integrators.</span>
+      </div>
+    </div>
+
+    <!-- Li.Fi -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:220px 1fr 1fr;border-bottom:1px solid var(--border)">
+        <div style="padding:14px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">Li.Fi / Socket</div>
+            <span style="font-family:var(--font-mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--amber2);color:var(--amber);text-transform:uppercase;letter-spacing:.08em">Medium-High threat</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:10px">Where they show up: Payments, RWA, Custodians</div>
+        </div>
+        <div style="padding:14px 16px;border-right:1px solid var(--border)">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their strength</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Strong cross-chain UX, good developer experience, multi-chain native architecture.</p>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their gap</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Primarily bridging-focused; execution quality and RFQ depth are not at <span class="zx">0x</span>&#x27;s level. No gasless layer.</p>
+        </div>
+      </div>
+      <div style="padding:12px 16px;background:var(--bg3)">
+        <span style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-right:8px">The <span class="zx">0x</span> counter</span>
+        <span style="font-size:12.5px;color:var(--text2)">Execution plus interoperability in one API vs. needing two vendors. <span class="zx">0x</span>&#x27;s RFQ network delivers price improvement Li.Fi cannot match on large stablecoin trades.</span>
+      </div>
+    </div>
+
+    <!-- 1inch -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:220px 1fr 1fr;border-bottom:1px solid var(--border)">
+        <div style="padding:14px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">1inch</div>
+            <span style="font-family:var(--font-mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--amber2);color:var(--amber);text-transform:uppercase;letter-spacing:.08em">Medium threat</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:10px">Where they show up: Fintechs, RWA (incumbent), Payments</div>
+        </div>
+        <div style="padding:14px 16px;border-right:1px solid var(--border)">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their strength</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Broad retail adoption, well-known brand, strong consumer routing. Already live with Ondo ($2.5B+ volume since Sept 2025) and xStocks (March 2026).</p>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their gap</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Consumer-first product at 1inch.com competes with integrators for the same users. Less institutional GTM focus. RWA integrations are routing only &#x2014; no gasless, no cross-chain API.</p>
+        </div>
+      </div>
+      <div style="padding:12px 16px;background:var(--bg3)">
+        <span style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-right:8px">The <span class="zx">0x</span> counter</span>
+        <span style="font-size:12.5px;color:var(--text2)"><span class="zx">0x</span> is architecturally different &#x2014; pure B2B, no competing consumer layer. Coinbase chose <span class="zx">0x</span> at scale. The RWA integrations are routing partnerships, not exclusives &#x2014; <span class="zx">0x</span> brings deeper liquidity, OFA, Gasless, and Cross-Chain that 1inch does not offer. (I know the 1inch product well from my time there.)</span>
+      </div>
+    </div>
+
+    <!-- Paraswap -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:220px 1fr 1fr;border-bottom:1px solid var(--border)">
+        <div style="padding:14px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">Paraswap</div>
+            <span style="font-family:var(--font-mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--bg4);color:var(--text3);text-transform:uppercase;letter-spacing:.08em">Low-Medium threat</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:10px">Where they show up: Inst. DeFi, Trading Platforms</div>
+        </div>
+        <div style="padding:14px 16px;border-right:1px solid var(--border)">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their strength</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">MEV protection narrative, institutional positioning language.</p>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their gap</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Smaller liquidity network; less proven at Coinbase-scale volume.</p>
+        </div>
+      </div>
+      <div style="padding:12px 16px;background:var(--bg3)">
+        <span style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-right:8px">The <span class="zx">0x</span> counter</span>
+        <span style="font-size:12.5px;color:var(--text2)"><span class="zx">0x</span>&#x27;s OFA is battle-tested at far greater scale. The Coinbase reference closes this conversation.</span>
+      </div>
+    </div>
+
+    <!-- Internal build -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:220px 1fr 1fr;border-bottom:1px solid var(--border)">
+        <div style="padding:14px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">Internal build</div>
+            <span style="font-family:var(--font-mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--red2);color:var(--red);text-transform:uppercase;letter-spacing:.08em">High threat (enterprise)</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:10px">Where they show up: All segments at enterprise scale</div>
+        </div>
+        <div style="padding:14px 16px;border-right:1px solid var(--border)">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their strength</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Full control, custom IP, no vendor dependency. Appealing to large engineering teams with strong infrastructure instincts.</p>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their gap</div>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">6-18 month build time, ongoing maintenance burden, routing quality requires years to match.</p>
+        </div>
+      </div>
+      <div style="padding:12px 16px;background:var(--bg3)">
+        <span style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-right:8px">The <span class="zx">0x</span> counter</span>
+        <span style="font-size:12.5px;color:var(--text2)"><span class="zx">0x</span>&#x27;s routing quality is the result of 8 years of optimisation. Replicating it takes years, not quarters &#x2014; and every month spent building is a month of inferior execution quality for their product. That is the unit economics argument that closes this objection.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="comp-list" style="display:none"></div>
+
+</div>
+
+<div id="page-pos" class="page" style="display:none">
+  <div class="eyebrow">Step 04</div>
+  <h1>Competitive <span>positioning</span></h1>
+  <div style="height:3px;width:60px;background:var(--cyan);border-radius:2px;margin:18px 0 22px"></div>
+
+  <!-- OPENING PITCH -->
+  <div style="background:linear-gradient(135deg,var(--cyan2),transparent);border:1px solid var(--cyan3);border-radius:8px;padding:20px 24px;margin-bottom:28px">
+    <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px">The <span class="zx" style="margin:0 4px">0x</span> positioning in one paragraph</div>
+    <p style="font-size:15px;line-height:1.75;color:var(--text);margin-bottom:10px">As financial infrastructure moves onchain, every institution building a product needs an execution, routing, and settlement layer. Most will not build it themselves &#x2014; and they should not. <span class="zx">0x</span> is that layer: eight years of routing optimisation, $180B+ in production volume, and the only aggregator that combines best-price execution across 100+ sources, gasless transaction relay for real end users, and cross-chain settlement in a single API call &#x2014; with no consumer product competing against its integrators.</p>
+    <p style="font-size:14px;line-height:1.7;color:var(--text2);margin:0">Coinbase, Robinhood, MetaMask, and Phantom run on <span class="zx">0x</span>. The question for any institutional buyer is not whether the infrastructure is proven. It is whether it fits their specific product. The value props and segment deep-dive below answer that.</p>
+  </div>
+
+  <!-- CROSS-SEGMENT VALUE PROPS -->
+  <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+    <span class="zx" style="margin:0 4px">0x</span> value props &#x2014; relevant across all institutional segments
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:32px">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:0 6px 6px 0;padding:14px 16px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Deepest liquidity</div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin-bottom:6px">100+ AMMs, private RFQ market makers, and order books aggregated in real time. RFQ beats AMMs ~52% of the time on large orders &#x2014; the difference that compounds at institutional volume.</p>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">Relevant to: all segments</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:0 6px 6px 0;padding:14px 16px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Gasless API</div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin-bottom:6px">Native transaction relay so end users never hold or manage gas. No other aggregator offers this natively. The prerequisite for any consumer-facing onchain product at scale.</p>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">Relevant to: Payments, Fintechs, Agentic Finance</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:0 6px 6px 0;padding:14px 16px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Cross-chain in one call</div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin-bottom:6px">Swap-and-bridge across 15+ chains in a single API call, launched Feb 2026. No chain-specific routing logic to maintain. One integration, every corridor.</p>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">Relevant to: Payments, RWA, Custodians, Agentic</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:14px 16px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">MEV protection via OFA</div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin-bottom:6px">Order Flow Auction routes trades through a competitive private market maker network before settlement. Front-running protection proven in production at Coinbase and Robinhood scale.</p>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">Relevant to: Institutional DeFi, Trading Platforms</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:14px 16px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">No competing product</div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin-bottom:6px">Uniswap and 1inch both run consumer apps competing with their own integrators. <span class="zx">0x</span> has Matcha &#x2014; a reference frontend, not a competing business. Structurally aligned with integrator success.</p>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">Relevant to: all segments &#x2014; especially Payments and Fintechs</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:14px 16px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Proven at production scale</div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin-bottom:6px">$180B+ lifetime volume, 211M+ transactions, 8+ years in production. Institutional due diligence asks: has this worked at our volume? The answer is unambiguous.</p>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">Relevant to: all segments &#x2014; critical for enterprise buyers</div>
+    </div>
+
+  </div>
+
+  <!-- SEGMENT DEEP DIVE -->
+  <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+    Segment deep dive &#x2014; Payments &amp; Stablecoins
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+  </div>
+
+  <p style="font-size:13px;line-height:1.75;color:var(--text2);max-width:720px;margin-bottom:20px">Payments is the #1 priority segment. Target accounts: Bridge (Stripe), Circle, Rain, Reap (Kraken), BVNK. All five are building multi-currency stablecoin payment infrastructure right now under M&amp;A or fundraising pressure &#x2014; none of them want to build a routing engine from scratch. Here is exactly why <span class="zx">0x</span> wins in this segment specifically, and how it compares to the alternatives a Payments buyer would evaluate.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px">
+
+    <div style="background:var(--bg2);border:1px solid var(--green3);border-radius:8px;padding:16px 18px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Why <span class="zx" style="margin:0 3px">0x</span> wins: stablecoin FX routing</div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin:0">Every multi-currency corridor &#x2014; USDC to EURC, USDT settling on a different chain &#x2014; is a swap. At $10.9T in 2025 stablecoin volume, each basis point of slippage compounds into real P&amp;L. <span class="zx">0x</span> aggregates 100+ sources including private RFQ market makers, beating AMM-only routing on large institutional trades. Rain built Fern Multiplex to solve exactly this &#x2014; but Fern routes across a narrow network vs. what <span class="zx">0x</span> aggregates at Coinbase scale. The pitch to Rain is not "switch from Fern" &#x2014; it is "run <span class="zx">0x</span> behind Fern for better prices."</p>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--green3);border-radius:8px;padding:16px 18px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Why <span class="zx" style="margin:0 3px">0x</span> wins: gasless is non-negotiable</div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin:0">Bridge Cards are used by Stripe merchants. Rain and Reap power corporate cards. BVNK runs embedded wallets for businesses across 130+ countries. None of their end users can be asked to hold ETH for gas &#x2014; that friction kills the product. <span class="zx">0x</span> Gasless API is the only native transaction relay in the aggregator market. This is not a differentiator &#x2014; it is a requirement. The absence of it from UniswapX and 1inch is a disqualifier for this segment.</p>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--green3);border-radius:8px;padding:16px 18px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Why <span class="zx" style="margin:0 3px">0x</span> wins: multi-chain is the product</div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin:0">Rain is scaling Fern cross-chain corridors. Reap is expanding from Asia to LATAM, MENA, and now US/EU via Kraken. Bridge Cards are live in 100+ countries via Visa. Every new geography is likely a new chain. <span class="zx">0x</span> Cross-Chain API handles swap-and-bridge across 15+ chains in one call. Uniswap is Ethereum-primary &#x2014; Unichain creates lock-in that multi-chain buyers cannot accept. Li.Fi is cross-chain capable but bridging-first; execution quality on large stablecoin trades lags <span class="zx">0x</span>.</p>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--green3);border-radius:8px;padding:16px 18px">
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Why <span class="zx" style="margin:0 3px">0x</span> wins: speed under pressure</div>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--text2);margin:0">Bridge is scaling under Stripe. Rain raised $250M in Jan 2026. Reap closed $600M in May 2026. BVNK is expanding to new markets with Mastercard. None of these companies can wait 12 months for an internal routing build. <span class="zx">0x</span> integrates in days with full SDK and documentation built for non-crypto engineering teams. Bridge reduced settlement from 12+ hours to under 90 minutes post-integration. Time to production is itself a competitive advantage when your investors are watching.</p>
+    </div>
+
+  </div>
+
+  <!-- MATRIX -->
+  <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:10px">
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+    Comparison matrix &#x2014; Payments &amp; Stablecoins
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+  </div>
+  <p style="font-size:12px;color:var(--text3);margin-bottom:14px;font-family:var(--font-mono)">Rated 1&#x2013;5 per capability. Each row includes the reasoning, not just the score.</p>
+
+  <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:24px">
+    <!-- Header -->
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;background:var(--bg3);border-bottom:1px solid var(--border2)">
+      <div style="padding:10px 14px;font-family:var(--font-mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em">Capability</div>
+      <div style="padding:10px 8px;text-align:center;font-family:var(--font-mono);font-size:9px;color:var(--cyan);text-transform:uppercase;letter-spacing:.06em"><span class="zx">0x</span></div>
+      <div style="padding:10px 8px;text-align:center;font-family:var(--font-mono);font-size:9px;color:#ff6b9d;text-transform:uppercase;letter-spacing:.06em">Uniswap X</div>
+      <div style="padding:10px 8px;text-align:center;font-family:var(--font-mono);font-size:9px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em">Li.Fi</div>
+      <div style="padding:10px 8px;text-align:center;font-family:var(--font-mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">1inch</div>
+      <div style="padding:10px 8px;text-align:center;font-family:var(--font-mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">Build</div>
+    </div>
+    <!-- Rows -->
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;border-bottom:1px solid var(--border)">
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Stablecoin FX routing quality</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55">100+ sources incl. private RFQ. <span class="zx">0x</span> beats AMM-only routing ~52% on large orders. 1inch is comparable but consumer-focused. Li.Fi is bridging-first; spot execution lags. UniswapX is Ethereum-centric with limited stablecoin pair depth.</div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr1-x" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr1-uni" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr1-li" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr1-one" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr1-build" class="dots"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;border-bottom:1px solid var(--border);background:var(--bg3)">
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Gasless execution (no ETH gas)</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55"><span class="zx">0x</span> Gasless API is the only native tx relay in this group. UniswapX and 1inch have no gasless layer &#x2014; disqualifying for consumer card products. Li.Fi has partial relay support. Internal build can implement relay but adds 2-3 months of engineering.</div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-x" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-uni" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-li" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-one" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-build" class="dots"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;border-bottom:1px solid var(--border)">
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Cross-chain settlement (15+ chains)</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55">Li.Fi is the strongest cross-chain player &#x2014; genuinely good at bridging. <span class="zx">0x</span> Cross-Chain API matches on chain coverage and adds best-execution routing Li.Fi lacks. UniswapX is Ethereum/Unichain only. 1inch has limited cross-chain. Internal build requires integrating multiple bridge providers.</div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-x" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-uni" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-li" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-one" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-build" class="dots"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;border-bottom:1px solid var(--border);background:var(--bg3)">
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">No competing consumer product</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55">Uniswap.com and 1inch.com compete directly with integrators&#x27; trading surfaces. <span class="zx">0x</span> has Matcha &#x2014; a reference frontend, not a competing payments business. Li.Fi has no consumer product. Internal build has no conflict by definition.</div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr4-x" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr4-uni" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr4-li" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr4-one" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr4-build" class="dots"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;border-bottom:1px solid var(--border)">
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Proven at enterprise volume</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55"><span class="zx">0x</span> powers Coinbase, Robinhood, MetaMask &#x2014; $180B+ lifetime. UniswapX has Uniswap volume but no enterprise B2B references comparable to Coinbase. 1inch has retail volume. Li.Fi is growing but at smaller institutional scale. Internal build starts at zero and takes years to match.</div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr5-x" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr5-uni" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr5-li" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr5-one" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr5-build" class="dots"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px">
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Speed to production</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55">All aggregators integrate faster than internal build. <span class="zx">0x</span>, UniswapX, Li.Fi, and 1inch are all in the days-to-weeks range. Internal build is 6-18 months minimum &#x2014; before you account for ongoing maintenance and the routing quality gap. For Bridge under Stripe and Rain post-raise: that delay is not acceptable.</div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr6-x" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr6-uni" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr6-li" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr6-one" class="dots"></div></div>
+      <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr6-build" class="dots"></div></div>
+    </div>
+  </div>
+
+  <!-- CLOSE -->
+  <div style="background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:18px 22px">
+    <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">The one-sentence close for a Payments buyer</div>
+    <p style="font-size:14px;line-height:1.7;color:var(--text);margin:0">For a stablecoin payments platform managing multi-currency FX across multiple chains with end users who have never heard of gas &#x2014; <span class="zx">0x</span> is the only aggregator that solves all three of those problems natively, in a single integration, at the scale of Coinbase, in days not months.</p>
+  </div>
+
+</div>
+
+<div id="page-eng" class="page" style="display:none">
+  <div class="eyebrow">Step 05</div>
+  <h1>Account <span>engagement</span></h1>
+  <div style="height:3px;width:60px;background:var(--cyan);border-radius:2px;margin:18px 0 22px"></div>
+
+  <!-- WHY THIS ACCOUNT -->
+  <div style="background:var(--bg2);border:1px solid var(--cyan3);border-radius:8px;padding:18px 22px;margin-bottom:20px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Selected account &#x2014; Tier 1, Segment 1</div>
+        <h2 style="font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px">Bridge <span style="color:var(--text3);font-size:15px;font-weight:400">&#x2014; acquired by Stripe for $1.1B, Feb 2025</span></h2>
+        <p style="font-size:13px;color:var(--text2);margin:0">Stripe&#x27;s stablecoin infrastructure arm. Products: stablecoin-to-fiat settlement, Bridge Cards (Visa, 100+ countries), stablecoin API rails for enterprise checkout. Integrated into Stripe&#x27;s Optimized Checkout Suite Dec 2025 &#x2014; now processing stablecoin settlements for enterprise merchants at scale.</p>
+      </div>
+      <div style="text-align:right;flex-shrink:0;margin-left:24px">
+        <div style="font-size:28px;font-weight:700;color:var(--cyan)">$1.1B</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">Stripe acquisition</div>
+        <div style="font-size:22px;font-weight:700;color:var(--green);margin-top:8px">Warm</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">contact via network</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 10px;border-radius:3px;background:var(--cyan2);color:var(--cyan)">Swap API</span>
+      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 10px;border-radius:3px;background:var(--cyan2);color:var(--cyan)">Gasless API</span>
+      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 10px;border-radius:3px;background:var(--cyan2);color:var(--cyan)">Cross-Chain API</span>
+      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 10px;border-radius:3px;background:var(--green2);color:var(--green)">ETHDenver warm contact</span>
+      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 10px;border-radius:3px;background:var(--green2);color:var(--green)">Segment #1 priority</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+
+    <!-- WHY BRIDGE SPECIFICALLY -->
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        Why Bridge, why now
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px">The FX routing problem is live and scaling</div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Bridge processes stablecoin settlements for Stripe&#x27;s enterprise merchants across 100+ countries. Every USDC-to-EURC conversion, every cross-chain settlement &#x2014; that is a swap. At the volume Stripe is now pushing through Bridge, every basis point of slippage is real P&amp;L. This is not a future problem. It is happening now, today, at scale.</p>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px">Gasless is a product requirement, not a feature</div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Bridge Cards are used by Stripe merchants and their customers &#x2014; none of whom hold ETH for gas. The Gasless API is not a differentiator here, it is a prerequisite. No other aggregator offers native tx relay. This is the opening.</p>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px">Stripe&#x27;s global expansion = new chains constantly</div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Bridge Cards live in 100+ countries. Every new market is likely a new chain or corridor. <span class="zx">0x</span> Cross-Chain API handles swap-and-bridge across 15+ chains in a single call. Building chain-by-chain routing internally is the alternative &#x2014; that is months of engineering per corridor.</p>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px">
+        <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px">The distribution prize</div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">A Bridge integration is not just a Bridge deal. Stripe&#x27;s enterprise checkout processes payments for millions of businesses. Getting <span class="zx">0x</span> into the Bridge routing stack means being embedded in Stripe&#x27;s institutional stablecoin infrastructure &#x2014; the single largest distribution multiplier in the payments segment.</p>
+      </div>
+    </div>
+
+    <!-- ENGAGEMENT PLAN + DECISION MAKER -->
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        Decision maker + engagement plan
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px">Who I&#x27;m targeting</div>
+        <div style="margin-bottom:8px">
+          <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:2px">Primary: Zach Abrams &#x2014; Co-founder &amp; CEO, Bridge</div>
+          <p style="font-size:12px;color:var(--text2);margin:0">Bridge is still founder-led post-acquisition. Zach is public-facing, active on Twitter/X, has spoken at Stripe Sessions. The infrastructure partnership decision at this stage lives with him &#x2014; not a procurement team.</p>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:8px">
+          <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:2px">Secondary: Head of Engineering / CTO</div>
+          <p style="font-size:12px;color:var(--text3);margin:0">For the technical scoping conversation once Zach has opened the door. Bring a <span class="zx">0x</span> solutions engineer to this call.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:12px">4-step engagement sequence</div>
+
+        <div style="display:flex;gap:12px;margin-bottom:12px;align-items:flex-start">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--cyan);flex-shrink:0">1</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Warm entry via ETHDenver / stablecoin network</div>
+            <p style="font-size:11.5px;color:var(--text3);margin:0">Identify the shared contact between my network and Bridge&#x27;s team. A one-line intro from a mutual is worth 10 cold emails. Target: introduction to Zach or his direct report within the first week.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-bottom:12px;align-items:flex-start">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--cyan);flex-shrink:0">2</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Discovery: their current routing stack</div>
+            <p style="font-size:11.5px;color:var(--text3);margin:0">What aggregator or DEX are they using today for stablecoin FX? What does slippage look like on USDC/EURC at their current volume? Which corridors are next? This tells me exactly where the <span class="zx">0x</span> pitch lands hardest.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-bottom:12px;align-items:flex-start">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--cyan);flex-shrink:0">3</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Propose a scoped pilot &#x2014; one corridor, measurable ROI</div>
+            <p style="font-size:11.5px;color:var(--text3);margin:0">e.g. USDC&#x2192;EURC on Base and Ethereum. Run <span class="zx">0x</span> routing in parallel for 30 days. Show slippage delta and settlement latency improvement vs. current approach. Numbers close deals.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--cyan);flex-shrink:0">4</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Expand to full Stripe enterprise stack</div>
+            <p style="font-size:11.5px;color:var(--text3);margin:0">Pilot success becomes the evidence for an enterprise-wide contract. The escalation path runs from Bridge&#x27;s engineering team to Stripe&#x27;s VP of Crypto &#x2014; the distribution prize that justifies serious commercial investment on both sides.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTREACH MESSAGE -->
+  <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+    First outreach message &#x2014; to Zach Abrams, Co-founder &amp; CEO, Bridge
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div style="background:var(--bg2);border:1px solid var(--cyan3);border-radius:8px;padding:18px 20px">
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="color:var(--text2)">To:</span> Zach Abrams &#x2014; Co-founder &amp; CEO, Bridge &nbsp;|&nbsp;
+        <span style="color:var(--text2)">Via:</span> Twitter DM or LinkedIn &nbsp;|&nbsp;
+        <span style="color:var(--text2)">Subject:</span> stablecoin routing at Stripe scale
+      </div>
+      <div style="font-size:13px;line-height:1.85;color:var(--text)">
+        Hey Zach &#x2014;<br><br>
+        I&#x27;m Katrina, just joined <span class="zx">0x</span> to build out the institutional sales motion. A mutual from the ETHDenver circuit pointed me your way &#x2014; [mutual name] thought the timing was right.<br><br>
+        I&#x27;ll be direct: as Bridge scales under Stripe and starts processing stablecoin settlements for enterprise merchants across 100+ countries, the FX routing layer becomes a real P&amp;L variable. Every basis point of slippage on USDC&#x2192;EURC corridors, every cross-chain settlement that takes minutes instead of seconds &#x2014; that compounds fast at your volume.<br><br>
+        <span class="zx">0x</span> is the routing infrastructure that Coinbase and Robinhood run in production at scale &#x2014; $180B+ lifetime volume, 100+ liquidity sources, and the only aggregator with native gasless execution so Bridge&#x27;s end users never touch gas. We also launched a Cross-Chain API in February that handles swap-and-bridge across 15+ chains in a single call &#x2014; which matters as you expand to new corridors.<br><br>
+        Not pitching a product swap. Just want to understand what your routing stack looks like today and whether there&#x27;s a slippage or latency problem worth solving together.<br><br>
+        Worth 20 minutes?<br><br>
+        Katrina Arman<br>
+        <span style="color:var(--text3)"><span class="zx">0x</span> &#x2014; Institutional Sales &nbsp;|&nbsp; ex-1inch, ex-MUFG, ETHDenver &#x27;23&#x2013;&#x27;26</span>
+      </div>
+    </div>
+
+    <div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:10px">
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Why this message works</div>
+        <div style="display:flex;gap:10px;margin-bottom:8px;align-items:flex-start">
+          <span style="color:var(--cyan);font-size:13px;flex-shrink:0">&#x2713;</span>
+          <p style="font-size:12px;color:var(--text2);margin:0"><strong style="color:var(--text)">Opens with a warm connection</strong> &#x2014; not cold. The mutual name makes it a referral, not an outbound.</p>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:8px;align-items:flex-start">
+          <span style="color:var(--cyan);font-size:13px;flex-shrink:0">&#x2713;</span>
+          <p style="font-size:12px;color:var(--text2);margin:0"><strong style="color:var(--text)">Leads with their problem at their scale</strong> &#x2014; slippage on stablecoin corridors at enterprise Stripe volume. Not a feature list.</p>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:8px;align-items:flex-start">
+          <span style="color:var(--cyan);font-size:13px;flex-shrink:0">&#x2713;</span>
+          <p style="font-size:12px;color:var(--text2);margin:0"><strong style="color:var(--text)">Drops Coinbase and Robinhood as proof</strong> &#x2014; in one sentence, without over-pitching. Closes the credibility question immediately.</p>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:8px;align-items:flex-start">
+          <span style="color:var(--cyan);font-size:13px;flex-shrink:0">&#x2713;</span>
+          <p style="font-size:12px;color:var(--text2);margin:0"><strong style="color:var(--text)">Gasless API named specifically</strong> &#x2014; shows product knowledge of Bridge&#x27;s exact UX constraint. Their merchant users cannot touch gas.</p>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:8px;align-items:flex-start">
+          <span style="color:var(--cyan);font-size:13px;flex-shrink:0">&#x2713;</span>
+          <p style="font-size:12px;color:var(--text2);margin:0"><strong style="color:var(--text)">"Not pitching a product swap"</strong> &#x2014; disarms the defence. Frame it as curiosity about their stack, not a sales call.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="color:var(--cyan);font-size:13px;flex-shrink:0">&#x2713;</span>
+          <p style="font-size:12px;color:var(--text2);margin:0"><strong style="color:var(--text)">Signature includes 1inch and ETHDenver</strong> &#x2014; signals DeFi-native credibility to a crypto founder without saying it explicitly.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--amber2);border:1px solid var(--amber3);border-radius:8px;padding:14px 18px">
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">If no reply in 5 days</div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin-bottom:8px">Don&#x27;t follow up with &#x22;just checking in.&#x22; Send one short note with a specific hook &#x2014; a Bridge Cards launch in a new market, a Stripe stablecoin announcement, a competitor move. Show you&#x27;re watching their world, not your pipeline.</p>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">If still no reply: find the Head of Engineering or Head of Product at Bridge via LinkedIn and send a more technical version of the same message. Parallel entry, same account.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="page-bon" class="page" style="display:none">
+  <div class="eyebrow">Bonus question</div>
+  <h1>Tier-1 account has <span>gone quiet</span></h1>
+  <div style="height:3px;width:60px;background:var(--cyan);border-radius:2px;margin:18px 0 22px"></div>
+  <p>Two calls with a Tier-1 target. Good energy on both. Then silence. Here is how I handle it — built from running $8M+ in sponsorship pipelines at ETHDenver, where this happens on every major account.</p>
+  <div class="g2">
+    <div>
+      <div class="card-cyan" style="margin-bottom:12px">
+        <h3>Step 1 — diagnose before chasing</h3>
+        <p style="margin-bottom:14px">Going quiet after two good calls almost always means one of four things. Identify which before doing anything else:</p>
+        <div class="step"><div class="step-num" style="background:var(--cyan3);border-color:var(--cyan)">1</div><div class="step-body"><h4>Wrong champion</h4><p>The person you have been talking to does not have budget authority. The deal is alive but stuck above them.</p></div></div>
+        <div class="step"><div class="step-num" style="background:var(--cyan3);border-color:var(--cyan)">2</div><div class="step-body"><h4>Timing / priority shift</h4><p>Their roadmap changed. Does not mean dead — means not now. Come back in 60 days with something new.</p></div></div>
+        <div class="step"><div class="step-num" style="background:var(--cyan3);border-color:var(--cyan)">3</div><div class="step-body"><h4>Procurement / legal gate</h4><p>They liked it — now stuck in an approval process they did not flag. Common at regulated fintechs and exchanges.</p></div></div>
+        <div class="step" style="margin-bottom:0"><div class="step-num" style="background:var(--cyan3);border-color:var(--cyan)">4</div><div class="step-body"><h4>Evaluating a competitor</h4><p>Your second call gave them enough to know they need this. Now they are benchmarking. This is actually a good sign.</p></div></div>
+      </div>
+      <div class="card">
+        <h3>Step 3 — find a new entry point</h3>
+        <div class="check"><div class="check-icon" style="color:var(--amber)">→</div><p><strong>Go sideways:</strong> Engineering or product move faster than BD or partnerships.</p></div>
+        <div class="check"><div class="check-icon" style="color:var(--amber)">→</div><p><strong>Go up, never down:</strong> If talking to Head of Product, try the COO with a brief specific note.</p></div>
+        <div class="check"><div class="check-icon" style="color:var(--amber)">→</div><p><strong>Conference ambush:</strong> 5 minutes in person at ETHDenver or Consensus resets 6 weeks of email silence. This is where my ecosystem presence is a genuine competitive advantage.</p></div>
+        <div class="check" style="margin-bottom:0"><div class="check-icon" style="color:var(--amber)">→</div><p><strong>Warm intro:</strong> 600+ ecosystem relationships. Find someone who knows both sides.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <h3>Step 2 — re-engage with value, not desperation</h3>
+        <div class="code" style="margin-bottom:14px">
+          <div class="meta">Re-engagement email to Zach Abrams, Bridge · sent after a relevant trigger event</div>
+          Hey Zach —<br><br>
+          Saw Bridge just launched stablecoin payouts in three new LATAM markets. Congrats on the expansion — that is a fast rollout.<br><br>
+          Made me think of what we talked about on our last call around cross-chain corridor complexity. Every new market you add is likely a new chain or liquidity venue to manage. That compounds fast at Stripe&#x27;s pace of expansion.<br><br>
+          Still think there is something worth a 20-minute conversation. Happy to pick back up whenever the timing works — or if there is someone on the engineering side better placed for the routing specifics, happy to go that route too.<br><br>
+          Katrina<br>
+          <span class="dim"><span class="zx">0x</span> — Institutional Sales</span>
+        </div>
+        <div class="check"><div class="check-icon">✓</div><p>Specific trigger — not a generic ping</p></div>
+        <div class="check"><div class="check-icon">✓</div><p>References something real from the last call</p></div>
+        <div class="check" style="margin-bottom:0"><div class="check-icon">✓</div><p>"Someone better placed" often surfaces the real champion</p></div>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h3>Step 4 — keep pipeline honest</h3>
+        <p style="font-size:12.5px;margin-bottom:8px">Two weeks of silence = update the CRM. Move from Active to Nurture. Do not let wishful thinking inflate the forecast. Three Tier-2 closes beat one stubborn miss on a marquee logo every quarter.</p>
+        <p style="font-size:12.5px;margin:0">Tier-1 status does not justify infinite time. Know when to pivot and redirect effort to where it converts.</p>
+      </div>
+      <div class="insight">
+        <h3>The ETHDenver lesson</h3>
+        <p>Running $8M+ in sponsorship pipelines taught me: the deal that goes quiet is rarely dead — it is usually stuck. The best move is to reduce friction, surface the internal blocker, or give them a new reason to care. Persistence with value is how relationships get built. Persistence without value is just noise.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const SEGS=[
+  {id:1,tier:"green",tl:"Tier 1",name:"Payments & Stablecoin Infrastructure",
+   accounts:["Bridge (Stripe)","Circle","Rain","Reap (Kraken)","BVNK"],
+   accountDetail:[
+     {name:"Bridge (Stripe)", tag:"Acquired $1.1B · Feb 2025", warmContact:true, desc:"Stripe\'s stablecoin infrastructure arm. Products: stablecoin-to-fiat settlement for merchants (USDC/USDB on Ethereum, Base, Polygon), Bridge Cards launched with Visa in 100+ countries, stablecoin API rails for enterprise checkout. Stripe integrated Bridge into its Optimized Checkout Suite in Dec 2025 — now processing stablecoin settlements for enterprise merchants at scale."},
+     {name:"Circle", tag:"USDC issuer · $222M raised 2026", warmContact:true, desc:"The issuer of USDC ($44B+ supply). Products: USDC stablecoin, EURC, StableFX (institutional onchain FX), USYC (tokenised money market fund), and Circle ARC (agent payment infrastructure). Touches every major bank and fintech building with USDC — the ultimate distribution multiplier."},
+     {name:"Rain", tag:"$250M Series C · $1.95B valuation", warmContact:true, desc:"Full-stack stablecoin card and payment infrastructure. Products: stablecoin-funded Visa cards ($3B+ annualized volume), Rain Card issuing API, acquired Fern (Dec 2025) for its Multiplex cross-chain routing engine. Now building unified wallets, payins, payouts, cross-chain bridging and cards through a single API. Explicit need: cross-chain swap routing as they scale Fern Multiplex."},
+     {name:"Reap (Kraken)", tag:"Acquired $600M · May 2026", warmContact:true, desc:"Hong Kong-based B2B stablecoin payments platform, acquired by Kraken parent Payward for $600M. Products: corporate card issuing, stablecoin-funded cross-border payouts, B2B treasury management API. Nearly tripled revenue in 2025 ($6B+ annualized volume). Expanding from Asia into LATAM, MENA, and now US/EU via Kraken\'s licenses. Single API connecting card networks, banking rails, and blockchain settlement."},
+     {name:"BVNK", tag:"$30B+ annualized volume", warmContact:false, desc:"Enterprise-grade stablecoin payment infrastructure, backed by Mastercard (acquisition reported). Products: Layer1 (self-hosted stablecoin payment network), embedded wallets, multi-currency accounts (USD/EUR/GBP), intelligent treasury routing, stablecoin payouts in 130+ countries. Just partnered with Corpay (May 2026) for cross-border stablecoin treasury. Processes avg $100K-$250K B2B transactions."},
+   ],
+   who:"Companies building the plumbing for stablecoin-native payments — payment processors, card issuers, remittance platforms, and B2B treasury infrastructure providers. These are non-crypto-native financial businesses that have identified stablecoins as the fastest route to cheaper, faster cross-border settlement and are now building the infrastructure to support it at enterprise scale. The M&A wave (Stripe/Bridge $1.1B, Mastercard/BVNK, Kraken/Reap $600M) validates that every major financial platform sees stablecoin rails as critical infrastructure — and they are all building it right now.",
+   why:"Every cross-border stablecoin payment that involves multiple currencies requires real-time FX routing. USDC held by a company in the US needs to become EURC for a supplier in Germany — instantly, at best price, with no gas friction for the end user. This happens thousands of times per day per corridor. At $10.9T in adjusted 2025 volume, the routing problem is already at enormous scale. These companies need that execution layer but will not build it themselves — or if they try (Rain/Fern Multiplex), they quickly hit the limits of what a bespoke routing engine can do vs. 0x\'s 100+ source aggregation.",
+   building:"Stablecoin payment rails, multi-currency treasury management, crypto card liquidation at point of sale. 0x\'s Swap API powers the FX routing layer (USDC/USDT/EURC) — Rain\'s Fern Multiplex is already trying to solve this problem but with narrower liquidity than 0x aggregates. Gasless API removes gas friction for end users who should never know gas exists — critical for consumer card products like Rain and Bridge Cards. Cross-Chain API handles settlement across 15+ chains in one call — essential as all five targets are multi-chain by design.",
+   apis:["Swap API","Gasless API","Cross-Chain API"],
+   edge:"Direct warm contacts at Stripe/Bridge, Rain, Reap, and Circle from 1inch and ETHDenver relationships. These are calls that happen in week one, not cold outreach."},
+
+  {id:2,tier:"green",tl:"Tier 1",name:"Institutional DeFi Protocols",
+   accounts:["Aave","Morpho","Euler","Fluid","Pendle"],
+   accountDetail:[
+     {name:"Aave", tag:"V4 live · swap layer = CoW", warmContact:true, desc:"The largest lending protocol in DeFi. Aave V4 launched on Ethereum mainnet in 2026 with a hub-and-spoke architecture for RWAs and structured credit, alongside Horizon — its institutional RWA market (~$550M net deposits; partners include Circle, Ripple, Franklin Templeton, VanEck) — and the GHO stablecoin. Aave\'s swap adapters (collateral swap, repay-with-collateral, debt swap) currently route exclusively through CoW Protocol. The opening for 0x is redundancy, not displacement: Aave has signalled it wants a second, independently-operated aggregator for failover and the chains CoW covers poorly. That need sharpened after the March 2026 incident in which a CoW-powered swap on Aave\'s own interface turned $50M into $36k through cascading solver and gas-limit failures — on the integration CoW had marketed specifically for MEV protection."},
+     {name:"Morpho", tag:"~$12B TVL · 2nd-largest lender", warmContact:true, desc:"The second-largest DeFi lender (~$12B TVL) and the cleanest institutional-distribution story in the sector. Its architecture splits into Morpho Blue (immutable, isolated lending markets) and curated Vaults above. Institutional validation is the headline: Coinbase has originated $2.17B+ in USDC loans through Morpho, Apollo Global committed to acquiring up to 90M MORPHO over 48 months, Societe Generale Forge and custodians Anchorage, Ledger Enterprise and Taurus build embedded access on it, and the Ethereum Foundation parked ETH and stablecoins in its vaults. Isolated markets mean liquidators swap seized collateral externally — recurring, programmatic volume that maps straight onto Swap API, with OFA addressing the MEV that institutional-size liquidations attract."},
+     {name:"Euler", tag:"Euler V2 · EulerSwap · modular", warmContact:true, desc:"Modular lending protocol rebuilt as Euler V2 after fully recovering from the March 2023 exploit. The Euler Vault Kit makes lending-market deployment permissionless and the Ethereum Vault Connector lets vaults share collateral and run cross-vault liquidations — architecturally close to Morpho Blue but with richer composition. Roughly $1B in TVL across Ethereum and L2s, with curators like Re7 and MEV Capital and fast-growing RWA-collateral vaults. EulerSwap, its native DEX built on Uniswap v4 hooks, routes LP capital into lending vaults — but cross-vault liquidations and collateral rebalancing still need best-price external execution, which is exactly the Swap API + OFA wedge."},
+     {name:"Fluid", tag:"~$1.6B TVL · Instadapp · smart collateral", warmContact:false, desc:"Instadapp\'s unified liquidity layer — the most architecturally novel lending venue since Aave V3. \'Smart collateral\' lets deposited collateral double as DEX liquidity and earn trading fees while backing a loan; \'smart debt\' pairs borrowed positions with DEX liquidity to cut the effective borrow cost. Around $1.6B TVL across Ethereum, Arbitrum, Base and Polygon, with $24B+ trailing 30-day DEX volume and class-leading capital efficiency (up to ~$39 of liquidity per $1 of TVL). The fused lending-DEX design throws off constant rebalancing and liquidation flow; as Fluid expands multi-chain, the cross-chain routing and best-execution need scales with it."},
+     {name:"Pendle", tag:"~$5B TVL · yield tokenization · Boros", warmContact:false, desc:"The largest yield-trading protocol in DeFi — effectively crypto\'s bond market. Pendle splits yield-bearing assets into Principal Tokens (fixed-rate, zero-coupon) and Yield Tokens (rate speculation) and has settled $69.8B+ in fixed yield (~$5B current TVL, off an $8.9B 2025 peak). Stablecoins are now 80%+ of locked liquidity, anchored by deep Ethena USDe pools; Boros extends Pendle into leveraged perp-funding-rate trading and Citadels is its KYC-compliant institutional gateway. Every PT/YT entry and exit is a swap, PT tokens are increasingly used as collateral across Aave/Morpho/Euler (so they get liquidated and routed), and Pendle\'s multi-chain sprawl — Ethereum, Arbitrum, Mantle, Berachain, HyperEVM, plus Solana/TON — is precisely the fragmentation Cross-Chain API abstracts."},
+   ],
+   who:"On-chain lending, yield, and structured-product protocols operating at institutional scale — increasingly the backend for hedge funds, asset managers, exchanges and corporate treasuries rather than retail users. This is where DeFi\'s most sophisticated capital sits: the largest lenders (Aave, Morpho), the modular and capital-efficiency innovators (Euler, Fluid) and the yield-tokenization layer (Pendle). Several are no longer apps at all but infrastructure — Morpho powers Coinbase\'s lending; Aave is building Horizon for institutional RWAs — and all of them move billions in collateral that has to be swapped, rebalanced and liquidated continuously.",
+   why:"Every collateral swap, liquidation, leverage loop and vault rebalance is a swap — and at institutional TVL these fire continuously and at size. Execution quality is not cosmetic here: best price, minimal slippage and MEV protection feed directly into protocol solvency and user outcomes, which is exactly why the $50M CoW failure on Aave\'s interface became a category-wide wake-up call about single-sourcing execution. 0x\'s Order Flow Auction is the only aggregator-level answer to MEV at this scale, and aggregating 100+ liquidity sources beats any bespoke router these teams could build and maintain themselves.",
+   building:"Institutional vault products, modular lending markets, fused lending-DEX liquidity layers and tokenized fixed-income rails. 0x\'s Swap API powers liquidation execution and collateral swaps with best-price routing and OFA-based MEV protection; Cross-Chain API collapses multi-chain collateral strategies into a single instruction as these protocols sprawl across Ethereum and a dozen L2s; and for the consumer front-ends several of them now run, Gasless API removes the gas friction end users should never see. The pitch is rarely \'replace your stack\' — it is \'add the most reliable execution layer as primary, or as the redundant second source.\'",
+   apis:["Swap API","Cross-Chain API","Gasless API"],
+   edge:"I ran point on an Aave aggregator deal at 1inch that nearly closed on exactly the right thesis — Aave wanted a second, independently-run aggregator for failover and chain coverage, not a CoW replacement. The March 2026 $50M CoW execution failure only sharpens that case. I know the buyer, the objection pattern and the multi-aggregator framing that closes it. Beyond Aave, I have warm lines into Morpho and Euler — three of these five are direct conversations, not cold outreach, and a flagship lending protocol on the 0x roster validates the product for every institutional buyer after it."},
+
+  {id:3,tier:"green",tl:"Tier 1",name:"Tokenisation & RWA Platforms",
+   accounts:["Ondo Finance","Superstate","Centrifuge","xStocks (Backed)","Securitize"],
+   accountDetail:[
+     {name:"Ondo Finance", tag:"~$2.5B TVL · OGM 70% equity share · 1inch incumbent", warmContact:true, desc:"The category leader in tokenised RWAs — ~$2.5B TVL (404% YoY). USDY is a permissionless yield-bearing token; OUSG (~$700M) is a permissioned tokenised T-bill fund; and Ondo Global Markets is the breakout product — 260+ tokenised US stocks and ETFs across Solana, Ethereum and BNB Chain, $1B+ TVL and 70%+ of the tokenised-equity issuer market, with $18B+ cumulative trading volume. Now part of the DTCC tokenised-securities consortium alongside BlackRock and Goldman (production trades from July 2026), with EU/EEA approval and an SEC registration filing. USDY and the OGM equities are tradeable assets fragmented across three chains — exactly the best-price-routing and cross-chain problem 0x solves. Ondo already runs an aggregator integration (1inch, non-exclusive), so this is a winnable displacement / second-source play, not a cold build."},
+     {name:"Superstate", tag:"$1.2B+ AUM · Opening Bell · rail unclaimed", warmContact:true, desc:"Robert Leshner\'s (Compound founder) tokenisation firm, and the cleanest Tier-B target. $1.2B+ AUM across USTB (~$967M short-duration Treasuries, moving to Invesco management) and USCC (crypto carry, becoming the Bitwise Crypto Carry Fund). Its equities platform, Opening Bell, issues SEC-registered public shares natively onchain (GLXY live; FORD and SBET announced) on Ethereum and Solana — programmable, 24/7, DeFi-integrated, but KYC-allowlisted. Crucially, unlike Securitize, Superstate has not yet picked a DEX or aggregator for Opening Bell\'s secondary execution — so the compliant secondary-market rail is still open. That makes it the cleanest net-new fit for 0x\'s exact pitch: power best-execution between whitelisted wallets, after the KYC gate."},
+     {name:"Centrifuge", tag:"~$1.1B TVL · deRWA · multichain V3", warmContact:true, desc:"The most diversified RWA stack onchain (~$1.1B TVL). Flagship products are JAAA — an onchain version of Janus Henderson\'s AAA-rated CLO fund, seeded with a $1B Grove allocation and the fastest-growing tokenised fund in the segment — and JTRSY (tokenised Treasuries), plus deSPXA, a tokenised S&P 500 fund with S&P Dow Jones Indices, live on Base. V3 migrated Centrifuge from a Polkadot parachain to a multichain EVM-native protocol spanning Ethereum, Base and Stellar via LayerZero. The wedge is its deRWA line — RWAs explicitly engineered for DeFi composability and liquidity — which is the permissionlessly routable category, and the multichain sprawl is a Cross-Chain API story."},
+     {name:"xStocks (Backed)", tag:"$25B+ volume · permissionless · Kraken-owned", warmContact:true, desc:"The largest tokenised-equities provider — 100+ tokenised US stocks and ETFs, $25B+ cumulative transaction volume, fully permissionless SPL/ERC-20 tokens that are DeFi-composable and built for cross-chain mobility across Solana, Ethereum and TON. Genuinely tradeable: an xStock can be borrowed against on one protocol and an LP leg on another in the same session. Two realities to price in: Backed was fully acquired by Kraken in December 2025, and on Solana its liquidity runs through Raydium with Jupiter as the incumbent aggregator. The 0x angle is the multi-chain, permissionless equity flow — best-execution and cross-chain routing as xStocks spreads beyond Solana, where 0x is not yet the router."},
+     {name:"Securitize", tag:"$4B+ AUM · BUIDL on UniswapX · catalog wedge", warmContact:true, desc:"The dominant tokenisation infrastructure and transfer agent — $4B+ AUM, issuing and administering tokenised funds for BlackRock (BUIDL), Apollo (ACRED), Hamilton Lane, KKR, VanEck and BNY, operating as an SEC-registered broker-dealer, transfer agent and ATS. The catch: in February 2026 Securitize partnered with Uniswap to bring BUIDL secondary liquidity onchain via UniswapX\'s RFQ framework (whitelisted MMs including Wintermute, Flowdesk, Tokka Labs). So the flagship fund\'s execution rail is already a 0x competitor — this is a displacement / second-source play, not greenfield. The wedge: Uniswap got BUIDL, but the rest of a $4B+ catalog (ACRED, KKR, Hamilton Lane) is unaddressed, and a second independent RFQ venue is the redundancy argument institutions buy."},
+   ],
+   who:"Platforms issuing tokenised versions of real-world assets — US Treasuries, money-market funds, private credit, and increasingly public equities — plus the transfer-agent and tokenisation infrastructure underneath them. A mix of crypto-native issuers (Ondo, Backed/xStocks) and regulated fund-infrastructure players (Securitize, Superstate, Centrifuge) building the bridge between TradFi assets and onchain capital. Tokenised equities have become the breakout category: Ondo Global Markets alone holds 70%+ issuer share with $1B+ onchain, and xStocks has cleared $25B in cumulative volume.",
+   why:"The RWA market has cleared $25B+ onchain (tokenised Treasuries alone above ~$13B, tokenised equities approaching ~$1.5B) and Standard Chartered forecasts $4T by 2028. The unsolved problem is secondary-market liquidity: most tokenised assets can still only be redeemed directly with the issuer — slow, minimum-size constrained, inflexible. Investors need to trade out of positions without round-tripping the issuer, and issuers increasingly need a compliant onchain execution venue to offer that. Whoever provides that execution layer — for permissionless assets directly, for permissioned ones behind the KYC gate — captures the segment.",
+   building:"Tokenised Treasury and money-market funds, private-credit and CLO vaults, tokenised public equities, and the compliant secondary-market venues to trade them. For permissionless RWAs (USDY, xStocks, Centrifuge\'s deRWA, PAXG) 0x routes them today across fragmented venues and chains. For permissioned RWAs (OUSG, BUIDL, Opening Bell equities) 0x powers the execution layer behind the issuer-built secondary-market interface for whitelisted wallets — after the compliance check runs. Cross-Chain API matters across the board, as every serious issuer is now multi-chain by design.",
+   apis:["Swap API","Cross-Chain API"],
+   edge:"I closed Ondo\'s aggregator integration while at 1inch — non-exclusive, so the same deal is winnable for 0x, and I bring the relationships, the buyer\'s decision criteria and the integration playbook with me. I have warm contacts across the rest of the segment too — Superstate, Centrifuge, xStocks and Securitize — and I understand the ERC-3643 permissioned-token architecture in detail, including why a public aggregator like Matcha can\'t trade BUIDL directly and how the compliant secondary-market pitch actually works. Understanding this distinction is essential for credible institutional sales conversations."},
+
+  {id:4,tier:"amber",tl:"Tier 2",name:"Custodians Enabling DeFi",
+   accounts:["Fireblocks","BitGo","Anchorage Digital","Fordefi (Paxos)","Taurus"],
+   accountDetail:[
+     {name:"Fireblocks", tag:"2,400+ clients · $7T+ volume · UniswapX incumbent", warmContact:true, desc:"The largest distribution gateway in institutional custody — 2,400+ institutional clients, $7T+ cumulative transferred volume, MPC custody across 100+ chains, with network members including BNY Mellon, BNP Paribas, Galaxy and Revolut. A single integration puts 0x execution in front of every institution on the platform. The incumbency reality: Fireblocks\' in-custody swap experience already integrates Uniswap Classic and UniswapX directly, and its DeFi access layer routes to Uniswap, Curve, Balancer, Aerodrome, Raydium and Jupiter — so this is a displacement / second-aggregator play (0x as the aggregation engine + OFA behind the console), not greenfield. The highest-value logo in the segment, and the one with the most entrenched competitor."},
+     {name:"BitGo", tag:"$100B+ AUC · NYSE-listed · OCC-chartered", warmContact:true, desc:"Now a public company (NYSE: BTGO, IPO January 2026) with $100B+ assets under custody, 20-30% market share, a US national bank charter from the OCC, and MiCA + Dubai licences. 1,550+ supported assets, deep ETF-issuer integration, plus prime services, staking and settlement for hedge funds, asset managers and treasuries; it recently added institutional Hyperliquid custody and staking. No embedded swap aggregator surfaced, so this is likely cleaner net-new than Fireblocks at comparable scale — regulated distribution into thousands of institutions through one integration."},
+     {name:"Anchorage Digital", tag:"Only OCC crypto bank · BlackRock + PayPal · building DeFi", warmContact:true, desc:"The most regulated custodian in crypto — the only US OCC federally chartered crypto bank — custodying BlackRock\'s spot crypto ETPs ($50B+ AUM) and serving PayPal, with fiat and crypto on a single platform and policy-driven, biometric approval flows. Already building embedded DeFi access (one of the custodians building on Morpho), which means it needs an execution layer for in-custody swaps and rebalancing. Winning Anchorage = 0x execution reach into the most conservative, highest-AUM institutions in the space, with a regulatory halo no crypto-native rival can match."},
+     {name:"Fordefi (Paxos)", tag:"DeFi-native MPC · 200+ chains · Paxos-owned", warmContact:true, desc:"The purest product fit in the segment: a self-custodial MPC wallet purpose-built for institutional DeFi across 200+ chains, with transaction simulation, a granular policy engine, exchange connectivity and treasury APIs. Its clients are DeFi-active by definition (Midas and other funds), so every one of them needs exactly what 0x sells — best-execution routing inside a governed wallet. Acquired by Paxos in December 2025, which layers on Paxos\'s stablecoin and issuer distribution. Smaller client base than Fireblocks or BitGo, but the highest intent-per-account in the segment."},
+     {name:"Taurus", tag:"40+ EU bank clients · Deutsche Bank · MiFID-licensed", warmContact:false, desc:"Swiss digital-asset custody and tokenisation infrastructure built for regulated banks — clients include Deutsche Bank, Santander, State Street, KBC and CACEIS — and in May 2026 its Cyprus subsidiary secured a CySEC MiFID II investment-firm licence, the first pure infra provider to do so, serving 40+ bank clients across all 27 EU markets. It runs custody and tokenisation on Solana and EVM chains for equity, debt, funds, tokenised deposits and CBDCs. The angle is pure bank distribution: winning Taurus is a path into regulated European banking institutions that will never onboard a crypto-native custodian — a different, defensible net-new lane from the US players above."},
+   ],
+   who:"Institutional-grade custody and wallet infrastructure providers that hold assets on behalf of hedge funds, asset managers, banks, and corporate treasuries. They are the trusted intermediary layer through which institutional capital accesses digital assets — and they are under increasing pressure from clients to enable onchain yield and DeFi strategies.",
+   why:"Custodians are the distribution gateway. Their institutional clients want DeFi yield and swap access without leaving the custody environment they trust, so a single integration — one Fireblocks or BitGo deal — gives 0x execution reach across hundreds of institutions at once. The 2026 nuance: the largest platforms have already wired in an aggregator (Fireblocks runs UniswapX), so the motion splits in two — displacement / second-source on the giants, clean net-new on the regulated banks (Taurus) and DeFi-native wallets (Fordefi).",
+   building:"Embedded DeFi access, in-custody swap execution, cross-chain treasury rebalancing features. 0x sits inside the custody stack as the execution layer — institutional clients can execute best-price swaps from within their existing custody workflow, after policy and MPC signing, without ever touching a DEX interface directly.",
+   apis:["Swap API","Gasless API","Cross-Chain API"],
+   edge:"I was actively running deals with Fireblocks, BitGo and Anchorage while at 1inch, so I know these buyers, their procurement and their integration requirements firsthand — plus a direct line into Fordefi. That is four of the five as live relationships, not cold outreach. I also understand the in-custody execution model: how a swap routes through policy and MPC signing before it touches a protocol, and where 0x\'s aggregation and OFA beat a single-DEX integration like the UniswapX layer Fireblocks runs today."},
+
+  {id:5,tier:"amber",tl:"Tier 2",name:"Fintechs & Neobanks",
+   accounts:["Revolut","SoFi","Nubank","Mercado Pago","Robinhood (expansion)"],
+   accountDetail:[
+     {name:"Revolut", tag:"60M+ users · Revolut X · crypto card", warmContact:true, desc:"The largest Western neobank in crypto — 60M+ customers and a crypto-and-wealth division that did £506M in 2024 revenue, up 298% YoY. Revolut X is its standalone exchange (100+ tokens), and its crypto card spans 280+ assets with 1:1 stablecoin conversion routed across six chains including Ethereum, Solana and Tron. Custody runs on Fireblocks; net-new for 0x. Two caveats: Revolut builds heavily in-house (Revolut X is its own order book) and US crypto has been suspended since October 2023. The 0x wedge is the multi-chain stablecoin and token routing layer beneath the app — best-execution and Cross-Chain API across the six networks they already settle on — not the exchange itself."},
+     {name:"SoFi", tag:"First US bank w/ crypto · margin wedge", warmContact:false, desc:"The first nationally chartered US bank to launch consumer crypto trading and its own stablecoin (SoFiUSD), with 13.7M members and $1.1B+ quarterly revenue across a bank-grade, 75-licence platform; trades BTC, ETH and SOL. The wedge is in its own disclosures: the crypto unit booked $121.6M in Q1 2026 transaction revenue against $120.7M in transaction costs — roughly $852K net. That is a direct, data-backed pitch: execution cost is consuming the entire crypto P&L, and 0x\'s 100+ source aggregation improves the unit economics of every trade. Bank-grade, US-regulated, net-new — the sharpest margin argument in the segment."},
+     {name:"Nubank", tag:"~100M+ LatAm users · Paxos brokerage · US expansion", warmContact:false, desc:"Latin America\'s largest digital bank, with ~100M+ customers and Nubank Cripto live since 2022 (BTC, ETH and more), now holding conditional OCC approval to open a US branch and offer digital-asset custody. Its in-app crypto trading is powered by Paxos as the regulated brokerage and custody partner, so 0x is not a brokerage replacement — the wedge is the on-chain execution and cross-chain routing layer as Nubank moves toward stablecoins, self-custody and on-chain settlement, at a scale of distribution nothing else in the segment matches. Net-new for 0x."},
+     {name:"Mercado Pago", tag:"MercadoLibre fintech · 100M+ LatAm · Paxos", warmContact:true, desc:"The fintech arm of MercadoLibre, Latin America\'s largest e-commerce and payments super-app, with crypto trading embedded for a 100M+ user base across Brazil, Argentina and Mexico. Like Nubank, its crypto trading runs through Paxos as the brokerage/custody partner. The 0x angle is identical and complementary: on-chain best-execution and Cross-Chain API as the super-app extends stablecoin and token rails across markets where adoption is utility-driven, not speculative. Together with Nubank it gives a path to nearly the entire banked LatAm crypto base."},
+     {name:"Robinhood (expansion)", tag:"Existing 0x account · land-and-expand", warmContact:true, desc:"Already a 0x customer — Swap API powers swaps in the Robinhood Wallet — so this is land-and-expand, not net-new, and the proof point that de-risks every other conversation in this segment. The expansion surface is large: Robinhood Chain (its Arbitrum-based L2, public testnet live since February 2026 with mainnet planned in 2026) needs a native swap and aggregation layer; its EU tokenised stocks are moving toward permissionless, DeFi-composable form (Phase 3) and need best-price routing; and seamless cross-chain bridging across Arbitrum, Robinhood Chain and Ethereum is a Cross-Chain API opening. Three new product attaches — Cross-Chain API, the execution layer for Robinhood Chain, and tokenised-stock routing — into the highest-trust account in the segment."},
+   ],
+   who:"Consumer financial platforms with large user bases — US neobanks and chartered banks (SoFi, Robinhood), the leading Western neobank (Revolut), and Latin America\'s super-apps (Nubank, Mercado Pago) — now adding crypto trading, stablecoin features and crypto cards as a revenue and retention play. They are regulated businesses with real engineering capacity but no desire to build swap-routing infrastructure from scratch; most run their crypto through a brokerage partner (Paxos powers Nubank and Mercado Pago) and need an on-chain execution layer underneath.",
+   why:"They need best-execution swap routing for in-app crypto trading and gasless execution for crypto-card products — without users ever touching blockchain mechanics. The model is proven: Robinhood already runs on 0x. The economics are proven too — SoFi disclosed a crypto unit that turned $121.6M of Q1 revenue into just $852K of net after execution costs, the clearest case that better aggregation is a direct margin lever. The question is which of the next wave integrates first.",
+   building:"In-app crypto trading, stablecoin savings and payments, crypto debit cards, and increasingly tokenised assets and own-chain rails. 0x\'s Swap API powers the trading execution layer; Gasless API enables crypto-card liquidation at point of sale without gas friction; Cross-Chain API handles the multi-chain settlement these platforms now span (Revolut across six chains, Robinhood across Arbitrum and its own L2). The Robinhood integration is the reference case for every other neobank in this conversation.",
+   apis:["Swap API","Gasless API","Cross-Chain API"],
+   edge:"Three of the five are warm — Revolut, Mercado Pago and Robinhood — and Robinhood is an existing 0x account, so it\'s an expansion (Cross-Chain API, the execution layer for Robinhood Chain, tokenised-stock routing), not a cold logo. The sharpest single opening is SoFi\'s own disclosure: a crypto unit that turned $121.6M of revenue into $852K of net after execution costs — the cleanest \'we improve your unit economics\' pitch in the deck."},
+
+  {id:6,tier:"amber",tl:"Tier 2",name:"Institutional Trading & Execution Platforms",
+   accounts:["Talos","FalconX"],
+   accountDetail:[
+     {name:"Talos", tag:"Institutional OEMS/PMS · routes client flow", warmContact:false, desc:"Execution- and portfolio-management platform for hedge funds, asset managers and banks. It routes client order flow across venues but does not make markets itself — so it is a genuine demand-side embed, not a liquidity supplier. Acquired Skolem to build DeFi into its OEMS/PMS, and was chosen by Nubank to optimise execution across liquidity providers and cut customer costs. The catch: its institutional DeFi rail already runs through Uniswap plus Fireblocks, so 0x is a second-source / best-execution displacement play, not greenfield. Strongest pitch is redundancy, cross-chain coverage and routing quality the Uniswap integration does not give them."},
+     {name:"FalconX", tag:"Prime broker · ~$8B val · 600+ clients", warmContact:false, desc:"GIC-backed prime broker, roughly $8B valuation, 600+ institutional clients and $1.5T+ cumulative volume. Embed angle: give its clients on-chain and cross-chain execution inside the prime account. Honest caveat: FalconX also makes markets itself, so it is partly supply-side — the pitch is on-chain venue coverage its own desk does not replicate, not displacing its core execution."}
+   ],
+   who:"Execution-management systems (OEMS/PMS) and prime brokers that sit between institutions and the market, routing or clearing client order flow. Unlike the demand-side integrators in earlier segments, the sophisticated firms here often run their own routing — which is exactly what makes this the thinnest demand-side segment in the deck.",
+   why:"Same distribution logic as custodians: one integration puts 0x in front of every institutional client the platform serves. The discipline is supply vs demand — a platform that routes client flow (Talos) is a real target; a firm that makes markets (Wintermute, GSR, Flowdesk, Keyrock, B2C2) is 0x\'s liquidity supply, not a buyer, and belongs to liquidity partnerships rather than this sales motion.",
+   building:"On-chain and cross-chain best execution for institutional clients who increasingly want DeFi access inside their existing OEMS or prime account. 0x fits as the embedded routing and settlement layer — Swap API for spot best-execution, Cross-Chain API for multi-chain coverage — surfacing professional plus AMM liquidity without each platform building its own router.",
+   apis:["Swap API","Cross-Chain API"],
+   edge:"The critical distinction in this segment: market makers (Wintermute, GSR, Flowdesk) are 0x's RFQ liquidity partners, not sales targets. The real targets are the platforms that route client demand — Talos and FalconX. Understanding this is what separates deep ecosystem knowledge from surface-level research."},
+
+  {id:7,tier:"red",tl:"Long game",name:"TradFi — Asset Managers & Banks",
+   accounts:["JPMorgan Kinexys","Franklin Templeton","BlackRock / Securitize","Goldman Sachs","DTCC"],
+   accountDetail:[
+     {name:"JPMorgan Kinexys", tag:"$4T AUM · 2 tokenized MMFs on Ethereum · JLTXX live May 2026", warmContact:false, desc:"The largest Global Systemically Important Bank to launch tokenized money market funds on a public blockchain. Kinexys (rebranded from Onyx) runs MONY (launched Dec 2025) and JLTXX (filed May 2026, designed specifically for stablecoin reserve holders). CEO Jamie Dimon’s April 2026 shareholder letter warned that blockchain competitors pose a strategic threat — JPMorgan is now moving fast. As JLTXX scales, secondary market execution between whitelisted institutional wallets becomes critical infrastructure. The longest cycle but the biggest prize."},
+     {name:"Franklin Templeton", tag:"Most crypto-native TradFi firm · BENJI MMF · 5 tokenized ETFs", warmContact:false, desc:"The most DeFi-open major asset manager. BENJI tokenized money market fund runs across multiple blockchains; recently partnered with Ondo Finance to launch five tokenized ETFs tradable 24/7 via crypto wallets. Franklin Templeton is actively seeking DeFi distribution partnerships — the only major TradFi firm that has publicly and consistently leaned into onchain liquidity rather than treating it as a threat. Highest probability of engaging on a 0x partnership conversation of any firm in this segment."},
+     {name:"BlackRock / Securitize", tag:"BUIDL $2.5B AUM · 8 chains · 2 new MMFs filed May 2026", warmContact:false, desc:"BUIDL is the reference tokenized fund — $2.5B across Ethereum, Solana, Aptos and 5 other chains. BlackRock just filed two new tokenized money market funds targeting stablecoin reserve holders. The approach path is via Securitize (their tokenization partner, already in the RWA segment) rather than directly. BlackRock will likely build its own execution infrastructure over time — but as BUIDL expands to more chains, Cross-Chain API for multi-chain settlement is a natural conversation."},
+     {name:"Goldman Sachs", tag:"GS DAP spinning out · 3 tokenization projects · DTCC working group", warmContact:false, desc:"Goldman’s GS DAP tokenization platform is being spun out as a standalone company (planned mid-2026) to create a distributed institutional ecosystem. Already tested tokenized money market funds with BNY Mellon. Head of Digital Assets Mathew McDermott called tokenization the ‘topic du jour’ at the Oct 2025 Digital Asset Summit. GS is in the DTCC working group alongside BlackRock and JPMorgan. The spinout creates an interesting angle — the new standalone entity will need liquidity and execution infrastructure it does not inherit from Goldman."},
+     {name:"DTCC", tag:"$114T eligible assets · tokenization launches July 2026 · 50+ firms", warmContact:false, desc:"DTCC is launching its tokenization service in two phases: limited production trades July 2026, full service October 2026, covering Russell 1000 equities, major ETFs, and US Treasuries. 50+ participating firms include BlackRock, Goldman, JPMorgan, Circle, Ondo, and Fireblocks. The ComposerX platform is explicitly designed for chain interoperability — as tokenized securities move between chains, cross-chain execution infrastructure is a direct requirement. DTCC has no competing product and represents the highest-scale institutional distribution opportunity in this segment."},
+   ],
+   who:"The largest traditional financial institutions now actively building tokenized products on public blockchains — not as experiments but as live, scaled infrastructure. As of May 2026: $32B in tokenized RWAs onchain (up 400%+ since start of 2025), tokenized Treasuries at $14B+, and DTCC launching tokenization of $114T in eligible assets in October 2026. The wall between TradFi and DeFi is dissolving at the infrastructure level, not the fringe.",
+   why:"As tokenized fund products scale, secondary market execution infrastructure becomes the critical unsolved problem. Investors in a JPMorgan or BlackRock tokenized fund need to exit positions at fair value without going back to the issuer for every redemption. Cross-chain settlement between funds on different chains requires routing infrastructure. 0x sits at exactly this intersection — execution layer for secondary market trades between whitelisted institutional wallets, and cross-chain settlement as these products expand across chains.",
+   building:"Tokenized money market funds, stablecoin reserve vehicles, tokenized ETFs, onchain treasury management tools, and — via DTCC — tokenized representations of equities, ETFs and Treasuries at systemic scale. 0x powers two specific needs: Swap API as the execution layer for secondary market trades between whitelisted institutional wallets (post-compliance); Cross-Chain API for multi-chain settlement as these products expand beyond their launch chain. The DTCC angle is unique: their ComposerX platform requires chain interoperability by design — 0x’s Cross-Chain API is a natural infrastructure fit.",
+   apis:["Swap API","Cross-Chain API"],
+   edge:"MUFG background — 2 years selling structured derivatives to Pfizer, Coca-Cola, Walmart. I know how institutional procurement works, how to get in front of a desk head, and how to have a credible conversation at the treasury or digital assets team level. 0x’s track record at Coinbase and Robinhood scale is the proof point that opens these conversations."},
+  {id:8,tier:"amber",tl:"Emerging",name:"Agentic Finance",
+   accounts:["Circle ARC","Coinbase Agentkit","Virtuals Protocol","EconomyOS","ai16z / Eliza"],
+   accountDetail:[
+     {name:"Circle ARC", tag:"Stablecoin-native agent payment infra · USDC issuer", warmContact:true, desc:"Circle’s Agentic Research Collective (ARC) is building payment infrastructure specifically for AI agents — enabling autonomous programs to hold, send and receive USDC without human approval at point of execution. As Circle’s stablecoin-for-agents product scales, agents will need to swap between stablecoin types and across chains autonomously. 0x’s Gasless API (agents cannot manage gas) and Swap API are purpose-built for exactly this. Warm contact via Circle relationship from ETHDenver and 1inch."},
+     {name:"Coinbase Agentkit", tag:"CDP AgentKit · onchain agent framework · Base-native", warmContact:false, desc:"Coinbase’s Developer Platform AgentKit gives developers tools to build AI agents that transact onchain — execute trades, manage wallets, interact with DeFi protocols. Already integrates with Base L2 and multiple DeFi protocols. Coinbase is an existing 0x integrator — this is an expansion conversation: as AgentKit agents need cross-chain execution beyond Base, 0x’s Cross-Chain API is the natural routing layer. Agentkit has been downloaded 500K+ times since launch."},
+     {name:"Virtuals Protocol", tag:"AI agent launchpad · $2B+ FDV · 900+ agents deployed", warmContact:false, desc:"The largest AI agent launchpad by market cap, enabling anyone to deploy tokenized AI agents that earn revenue autonomously. Agents on Virtuals manage treasuries, execute trades, and increasingly need programmatic access to onchain liquidity across multiple chains. As agent treasury management scales, best-execution swap routing becomes critical infrastructure. 0x as the default execution layer for Virtuals-deployed agents is a distribution play — one integration, hundreds of agents."},
+     {name:"EconomyOS", tag:"Autonomous agent treasury management · B2B", warmContact:false, desc:"Building infrastructure for enterprises to deploy AI agents that autonomously manage treasury operations — yield optimization, cross-chain rebalancing, stablecoin FX. Exactly the B2B institutional use case where 0x’s Cross-Chain API and Gasless API provide the execution layer. Agents managing $10M+ corporate treasuries will route through whoever has the deepest liquidity and the most reliable API uptime."},
+     {name:"ai16z / Eliza", tag:"Largest open-source AI agent framework · developer ecosystem", warmContact:false, desc:"Eliza is the most widely used open-source framework for building onchain AI agents, with a large developer community. If 0x is integrated as the default swap and cross-chain execution provider in Eliza, it propagates to every agent built on the framework. This is a developer ecosystem play, not a direct commercial sale — but the distribution multiplier is enormous. Pitch: make 0x the swap API that Eliza agents reach for by default."},
+   ],
+   who:"A nascent but fast-moving category of platforms and infrastructure providers enabling AI agents to execute financial transactions autonomously — managing treasury positions, executing trades, paying for services, and rebalancing across chains without human approval at the point of execution. McKinsey estimates AI agents could mediate trillions in economic activity annually by 2030. The onchain segment is early but growing rapidly — Virtuals Protocol alone has deployed 900+ revenue-generating agents.",
+   why:"AI agents need programmatic, reliable API access to onchain liquidity. Three specific constraints make 0x uniquely well-suited: agents cannot manage gas (Gasless API solves this), agents cannot navigate chain-specific logic (Cross-Chain API abstracts this), and agents need best-price execution without a UI (Swap API provides this programmatically). 0x’s Cross-Chain API launched in February 2026 was explicitly positioned for autonomous agent use — Will Warren, co-CEO: ‘AI agents don’t see chains, they see opportunities.’",
+   building:"Autonomous treasury management systems, AI-driven yield optimisation, cross-chain rebalancing agents, agent-to-agent payment infrastructure, and enterprise AI treasury tooling. 0x fits as the execution layer across all of these: Gasless API removes gas management for agents, Swap API provides best-price execution without UI dependency, Cross-Chain API enables agents to operate across 15+ chains in a single instruction. The Coinbase AgentKit angle is particularly clean — existing 0x relationship, expanding to a new product surface.",
+   apis:["Gasless API","Swap API","Cross-Chain API"],
+   edge:"Circle ARC is a warm contact via ETHDenver and 1inch relationships. The agentic finance category is early-mover territory — no aggregator has built an agent-native execution narrative as clearly as 0x already has, with the Cross-Chain API launched explicitly for this use case in February 2026."}
+];
+
+const COMPS=[
+  {n:"UniswapX / v4",threat:"High",tc:"red",strength:"Dominant ETH liquidity, growing institutional intent, strong brand, Unichain narrative.",gap:"Ethereum-centric; Unichain creates chain lock-in for multi-chain buyers. Competing consumer product fights for the same users as integrators.",counter:"Multi-chain in one API, no chain lock-in, enterprise SLAs, MEV protection via OFA. Matcha is a retail reference product, not a competing enterprise product. <span class=\"zx\">0x</span> does not compete with its integrators."},
+  {n:"Li.Fi / Socket",threat:"Medium-High",tc:"amber",strength:"Strong cross-chain UX, good developer experience, multi-chain native.",gap:"Primarily bridging-focused; execution quality and RFQ depth are not at <span class=\"zx\">0x</span>\'s level. No gasless layer.",counter:"Execution plus interoperability in one API vs. needing two vendors. <span class=\"zx\">0x</span>\'s RFQ delivers price improvement Li.Fi cannot match."},
+  {n:"1inch",threat:"Medium",tc:"amber",strength:"Broad retail adoption, well-known brand, strong consumer routing.",gap:"Consumer-first product competes with integrators. Less institutional GTM focus.",counter:"<span class=\"zx\">0x</span> is architecturally different — pure B2B, no competing consumer layer. Coinbase chose <span class=\"zx\">0x</span> at scale. (I know the 1inch product well from my time there.)"},
+  {n:"Paraswap",threat:"Low-Med",tc:"dim",strength:"MEV protection narrative, institutional positioning language.",gap:"Smaller liquidity network; less proven at Coinbase-scale volume.",counter:"<span class=\"zx\">0x</span>\'s OFA is battle-tested at far greater scale. The Coinbase reference closes this conversation."},
+  {n:"Internal build",threat:"High (enterprise)",tc:"red",strength:"Full control, custom IP, no vendor dependency.",gap:"6-18 month build time, ongoing maintenance, routing quality requires years to match.",counter:"<span class=\"zx\">0x</span> is 8 years of routing optimisation. Replicating it takes years not quarters — that is the unit economics argument for buy vs. build."},
+];
+const MATRIX_ROWS=[
+  {id:'mr1',x:5,uni:3,li:3,one:4,build:3},
+  {id:'mr2',x:5,uni:1,li:2,one:1,build:2},
+  {id:'mr3',x:5,uni:2,li:4,one:2,build:3},
+  {id:'mr4',x:5,uni:4,li:5,one:1,build:5},
+  {id:'mr5',x:5,uni:3,li:2,one:3,build:2},
+  {id:'mr6',x:5,uni:4,li:4,one:4,build:1},
+];
+const colorMap={cyan:'var(--cyan)',amber:'var(--amber)',green:'var(--green)',red:'var(--red)',dim:'var(--text3)'};
+function fixZeroX(root){root=root||document.body;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue||n.nodeValue.indexOf('0x')===-1)return NodeFilter.FILTER_REJECT;const p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;if(p.nodeName==='SCRIPT'||p.nodeName==='STYLE')return NodeFilter.FILTER_REJECT;if(p.classList&&p.classList.contains('zx'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});const nodes=[];let n;while(n=w.nextNode())nodes.push(n);nodes.forEach(function(node){const parts=node.nodeValue.split('0x');const frag=document.createDocumentFragment();parts.forEach(function(part,i){if(i>0){const s=document.createElement('span');s.className='zx';s.textContent='0x';frag.appendChild(s);}if(part)frag.appendChild(document.createTextNode(part));});node.parentNode.replaceChild(frag,node);});}
+const badgeMap={green:'badge-green',amber:'badge-amber',red:'badge-red',dim:'badge-dim'};
+function dots(n,color,max=5){let h='<div class="dots">';for(let i=0;i<max;i++)h+=i<n?`<div class="dot-on" style="background:${color}"></div>`:`<div class="dot-off"></div>`;return h+'</div>';}
+const sl=document.getElementById('seg-list');
+SEGS.forEach((s,i)=>{const b=document.createElement('button');b.className='seg-btn'+(i===0?' active':'');b.id='segbtn'+i;b.innerHTML=`<span class="seg-name">${s.name}</span><span class="seg-score"><span class="badge ${badgeMap[s.tier]}">${s.tl}</span></span>`;b.onclick=()=>{document.querySelectorAll('.seg-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderSeg(i);fixZeroX(document.getElementById('seg-detail'))};sl.appendChild(b);});
+function renderSeg(i){
+  const s=SEGS[i];
+  const acctHTML = s.accountDetail
+    ? s.accountDetail.map(a=>`<div style="background:var(--bg3);border:1px solid ${a.warmContact?'var(--green3)':'var(--border)'};border-radius:6px;padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;gap:8px"><div style="font-size:13px;font-weight:700;color:${a.warmContact?'var(--green)':'var(--text)'};flex:1">${a.name}</div>${a.warmContact?'<span style="font-family:var(--font-mono);font-size:8px;background:var(--green2);color:var(--green);border:1px solid var(--green3);padding:1px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0">Warm contact</span>':''}</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--amber);margin-bottom:6px">${a.tag}</div><p style="font-size:11.5px;line-height:1.6;color:var(--text2);margin:0">${a.desc}</p></div>`).join('')
+    : s.accounts.map(a=>`<span class="badge badge-cyan">${a}</span>`).join('');
+  const acctWrap = s.accountDetail
+    ? `<div style="margin-bottom:12px"><div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Representative target accounts</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${acctHTML}</div></div>`
+    : `<div style="margin-bottom:12px">${acctHTML}</div>`;
+  document.getElementById('seg-detail').innerHTML=`
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0">
+        <div><span class="badge ${badgeMap[s.tier]}" style="margin-bottom:8px;display:inline-block">${s.tl}</span><h2 style="font-size:20px;margin:0">${s.name}</h2></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${s.apis.map(a=>`<span class="badge badge-green">${a}</span>`).join('')}</div>
+      </div>
+    </div>
+    ${acctWrap}
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+        <div style="background:var(--bg3);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:8px"><div style="width:20px;height:20px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--cyan);flex-shrink:0">1</div><span style="font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase">Who they are</span></div>
+        <div style="padding:14px 16px"><p style="font-size:13px;line-height:1.7;margin:0">${s.who}</p></div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+        <div style="background:var(--bg3);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:8px"><div style="width:20px;height:20px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--cyan);flex-shrink:0">2</div><span style="font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase">Why they're relevant</span></div>
+        <div style="padding:14px 16px"><p style="font-size:13px;line-height:1.7;margin:0">${s.why}</p></div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+        <div style="background:var(--bg3);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:8px"><div style="width:20px;height:20px;border-radius:50%;background:var(--cyan2);border:1px solid var(--cyan3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--cyan);flex-shrink:0">3</div><span style="font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase">What they're building & where 0x fits</span></div>
+        <div style="padding:14px 16px"><p style="font-size:13px;line-height:1.7;margin:0">${s.building}</p></div>
+      </div>
+    </div>
+    <div style="background:var(--amber2);border:1px solid var(--amber3);border-radius:6px;padding:12px 16px">
+      <span style="font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--amber);letter-spacing:.12em;text-transform:uppercase">Ecosystem edge</span>
+      <p style="font-size:12.5px;margin:6px 0 0">${s.edge}</p>
+    </div>`;
+}
+renderSeg(0);
+
+const cl=document.getElementById('comp-list');
+if(cl)COMPS.forEach(c=>{const tc=colorMap[c.tc]||'var(--text3)';cl.innerHTML+=`<div class="comp-row"><div class="comp-cell" style="background:var(--bg3)"><h4>${c.n}</h4><span class="badge ${badgeMap[c.tc]||'badge-dim'}">${c.threat} threat</span></div><div class="comp-cell"><div class="comp-label" style="color:var(--green)">Their strength</div><p style="font-size:12px;margin:0">${c.strength}</p></div><div class="comp-cell"><div class="comp-label" style="color:var(--red)">Their gap</div><p style="font-size:12px;margin:0">${c.gap}</p></div><div class="comp-cell" style="border-right:none"><div class="comp-label" style="color:var(--cyan)">0x positioning</div><p style="font-size:12px;margin:0">${c.counter}</p></div></div>`;});
+const mt=document.getElementById('matrix-table');
+const mrColors={x:'var(--cyan)',uni:'#ff6b9d',li:'var(--amber)',one:'var(--text3)',build:'var(--text3)'};
+MATRIX_ROWS.forEach(r=>{
+  ['x','uni','li','one','build'].forEach(k=>{
+    const el=document.getElementById(r.id+'-'+k);
+    if(el)el.innerHTML=dots(r[k],mrColors[k]);
+  });
+});
+function show(id){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('page-'+id).style.display='block';document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.toggle('active',b.getAttribute('onclick')===`show('${id}')`)});document.getElementById('main').scrollTop=0;}
+fixZeroX(document.body);
+</script>
+</body>
+</html>
