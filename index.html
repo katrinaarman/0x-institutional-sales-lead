@@ -489,12 +489,12 @@ tr:hover td{background:var(--bg3)}
         </div>
         <div style="padding:14px 16px">
           <div style="font-family:var(--font-mono);font-size:9px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Their gap</div>
-          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Consumer-first product at 1inch.com competes with integrators for the same users. Less institutional GTM focus. RWA integrations are routing only &#x2014; no gasless, no cross-chain API.</p>
+          <p style="font-size:12.5px;line-height:1.65;color:var(--text2);margin:0">Consumer-first product at 1inch.com competes with integrators for the same users. Less institutional GTM focus. RWA integrations are routing via 1inch Fusion (which is gasless via resolvers), but no Cross-Chain API.</p>
         </div>
       </div>
       <div style="padding:12px 16px;background:var(--bg3)">
         <span style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-right:8px">The <span class="zx">0x</span> counter</span>
-        <span style="font-size:12.5px;color:var(--text2)"><span class="zx">0x</span> is architecturally different &#x2014; pure B2B, no competing consumer layer. Coinbase chose <span class="zx">0x</span> at scale. The RWA integrations are routing partnerships, not exclusives &#x2014; <span class="zx">0x</span> brings deeper liquidity, OFA, Gasless, and Cross-Chain that 1inch does not offer. (I know the 1inch product well from my time there.)</span>
+        <span style="font-size:12.5px;color:var(--text2)"><span class="zx">0x</span> is architecturally different &#x2014; pure B2B, no competing consumer layer. Coinbase chose <span class="zx">0x</span> at scale. The RWA integrations are routing partnerships, not exclusives &#x2014; <span class="zx">0x</span> brings deeper liquidity, OFA, a natively integrated Gasless API, and Cross-Chain in a single call &#x2014; capabilities 1inch does not offer in the same unified way. (I know the 1inch product well from my time there.)</span>
       </div>
     </div>
 
@@ -674,7 +674,7 @@ tr:hover td{background:var(--bg3)}
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr1-build" class="dots"></div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;border-bottom:1px solid var(--border);background:var(--bg3)">
-      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Gasless execution (no ETH gas)</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55"><span class="zx">0x</span> Gasless API is the only native tx relay in this group. UniswapX and 1inch have no gasless layer &#x2014; disqualifying for consumer card products. Li.Fi has partial relay support. Internal build can implement relay but adds 2-3 months of engineering.</div></div>
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Gasless execution (no ETH gas)</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55"><span class="zx">0x</span> Gasless API is the only native tx relay built into the aggregator itself. 1inch Fusion offers gasless execution via third-party resolvers, but this is not natively available across all integrations. UniswapX has no gasless layer. Li.Fi has partial relay support. Internal build can implement relay but adds 2-3 months of engineering.</div></div>
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-x" class="dots"></div></div>
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-uni" class="dots"></div></div>
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-li" class="dots"></div></div>
@@ -682,7 +682,7 @@ tr:hover td{background:var(--bg3)}
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr2-build" class="dots"></div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 90px 90px 90px 90px 90px;border-bottom:1px solid var(--border)">
-      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Cross-chain settlement (15+ chains)</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55">Li.Fi is the strongest cross-chain player &#x2014; genuinely good at bridging. <span class="zx">0x</span> Cross-Chain API matches on chain coverage and adds best-execution routing Li.Fi lacks. UniswapX is Ethereum/Unichain only. 1inch has limited cross-chain. Internal build requires integrating multiple bridge providers.</div></div>
+      <div style="padding:12px 14px"><div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px">Cross-chain settlement (15+ chains)</div><div style="font-size:11.5px;color:var(--text3);line-height:1.55">Li.Fi is the strongest cross-chain player &#x2014; genuinely good at bridging. <span class="zx">0x</span> Cross-Chain API matches on chain coverage and adds best-execution routing Li.Fi lacks. UniswapX is Ethereum/Unichain only. 1inch Fusion+ adds cross-chain intent-based swaps but is resolver-dependent and covers fewer chains than <span class="zx">0x</span>&#x27;s native Cross-Chain API. Internal build requires integrating multiple bridge providers separately.</div></div>
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-x" class="dots"></div></div>
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-uni" class="dots"></div></div>
       <div style="padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center"><div id="mr3-li" class="dots"></div></div>
@@ -1089,8 +1089,8 @@ const COMPS=[
 ];
 const MATRIX_ROWS=[
   {id:'mr1',x:5,uni:3,li:3,one:4,build:3},
-  {id:'mr2',x:5,uni:1,li:2,one:1,build:2},
-  {id:'mr3',x:5,uni:2,li:4,one:2,build:3},
+  {id:'mr2',x:5,uni:1,li:2,one:3,build:2},
+  {id:'mr3',x:5,uni:2,li:4,one:3,build:3},
   {id:'mr4',x:5,uni:4,li:5,one:1,build:5},
   {id:'mr5',x:5,uni:3,li:2,one:3,build:2},
   {id:'mr6',x:5,uni:4,li:4,one:4,build:1},
